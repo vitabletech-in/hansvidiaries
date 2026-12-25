@@ -250,7 +250,7 @@
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#moments">Cute Moments</a>
-        <a href="#milestones">Milestones</a>
+        <!-- <a href="#milestones">Milestones</a> -->
         <a href="#watch">Watch</a>
         <a class="nav-follow" href="https://www.instagram.com/hansvidiaries/" target="_blank" rel="noopener">Follow ♡</a>
       </div>
@@ -485,7 +485,8 @@
     </div>
   </section>
 
-  <!-- MILESTONES -->
+<!-- Milestone Diary section commented out for now (2026-12-25, user request)
+  <!- - MILESTONES - ->
   <section id="milestones" class="reveal">
     <div class="sec-head">
       <h2>Milestone <span class="squiggle">Diary</span> 🌈</h2>
@@ -529,7 +530,8 @@
     </div>
   </section>
 
-  <!-- WATCH -->
+  <!- - WATCH - ->
+-->
   <section id="watch" class="reveal">
     <div class="watch-card">
       <div class="watch-grid">
@@ -642,7 +644,7 @@
 
   /* milestone copy */
   var copyMsg = document.getElementById("copyMsg");
-  document.getElementById("copyMiles").addEventListener("click", function(){
+  var _cm=document.getElementById("copyMiles"); if(_cm) _cm.addEventListener("click", function(){
     var lines = ["🌸 Hansvi Diaries — Milestone Diary"];
     document.querySelectorAll(".when").forEach(function(el){
       var val = el.textContent.trim();
