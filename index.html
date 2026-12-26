@@ -566,46 +566,75 @@
     </div>
   </section>
   <section id="storybook" class="reveal" style="text-align:center;padding:48px 20px">
+    <style>
+      #storybook{color-scheme:light}
+      #storybook .sb-card{max-width:560px;margin:24px auto;background:linear-gradient(160deg,#fff5f9,#ffe9f3 55%,#eaf3ff);border:3px solid #ffb7d3;border-radius:28px;padding:26px;box-shadow:0 18px 40px rgba(233,30,127,.18);text-align:left;color:#3a1230}
+      #storybook label{font-weight:900;color:#7a174f;display:block}
+      #storybook input[type=text],#storybook select{width:100%;padding:14px;border:2px solid #ff9ec4;border-radius:16px;margin:8px 0 18px;font-size:1.05rem;box-sizing:border-box;background:#ffffff;color:#2b0f22;-webkit-appearance:none;appearance:none}
+      #storybook input[type=file]{width:100%;margin:8px 0 18px;color:#7a174f;font-weight:700}
+      #sb-make{width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(90deg,#e91e7f,#ff6aa9);color:#fff;font-weight:900;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(233,30,127,.35)}
+      #sb-wrap{max-width:640px;margin:24px auto}
+      .sb-page{background:linear-gradient(160deg,#fffdf5,#fff3e0);color:#40260f;border-radius:8px 22px 22px 8px;box-shadow:inset 6px 0 14px rgba(0,0,0,.08);padding:34px 30px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+      .sb-page h3{font-size:1.7rem;margin:0 0 10px;color:#8a3b12}
+      .sb-page p{font-size:1.18rem;line-height:1.75;margin:10px 0}
+      .sb-page img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:7px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+      .sb-emoji{font-size:4.2rem;line-height:1.1}
+      .sb-num{margin-top:auto;font-weight:800;color:#b07a45}
+      .sb-nav{display:flex;gap:12px;justify-content:center;margin-top:16px}
+      .sb-nav button{padding:12px 26px;border:0;border-radius:999px;background:#e91e7f;color:#fff;font-weight:900;cursor:pointer}
+      .sb-nav button:disabled{opacity:.35}
+    </style>
     <h2>Apne Baby ki Storybook Banao 📖✨</h2>
-    <p>Naam likho, story choose karo, photo lagao — baby hi story ka hero! Photo sirf aapke phone par rehti hai, kahin upload nahi hoti. 🔒</p>
-    <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:left">
-      <label style="font-weight:800">Baby ka naam</label>
-      <input id="sb-name" type="text" placeholder="Jaise Hansvi" maxlength="24" style="width:100%;padding:12px;border:2px solid #ffd3e4;border-radius:14px;margin:8px 0 16px;font-size:1rem;box-sizing:border-box">
-      <label style="font-weight:800">Story choose karo</label>
-      <select id="sb-story" style="width:100%;padding:12px;border:2px solid #ffd3e4;border-radius:14px;margin:8px 0 16px;font-size:1rem;box-sizing:border-box">
+    <p>Naam likho, story choose karo, photo lagao — baby hi story ka hero! Pages palat-palat kar padho. Photo sirf aapke phone par rehti hai, kahin upload nahi hoti. 🔒</p>
+    <div class="sb-card">
+      <label>👶 Baby ka naam</label>
+      <input id="sb-name" type="text" placeholder="Jaise Hansvi" maxlength="24">
+      <label>📚 Story choose karo</label>
+      <select id="sb-story">
         <option value="castle">🏰 Chhoti Princess ka Mahal</option>
         <option value="jungle">🦁 Jungle Safari Adventure</option>
         <option value="space">🚀 Taaron ki Sair</option>
         <option value="sea">🐠 Samundar ke Dost</option>
       </select>
-      <label style="font-weight:800">Baby ki photo (optional)</label>
-      <input id="sb-photo" type="file" accept="image/*" style="width:100%;margin:8px 0 16px">
-      <button id="sb-make" style="width:100%;padding:14px;border:0;border-radius:999px;background:#e91e7f;color:#fff;font-weight:900;font-size:1.05rem;cursor:pointer">✨ Storybook Banao</button>
+      <label>📸 Baby ki photo (optional)</label>
+      <input id="sb-photo" type="file" accept="image/*">
+      <button id="sb-make">✨ Storybook Banao</button>
     </div>
-    <div id="sb-book" style="max-width:560px;margin:20px auto;text-align:left"></div>
+    <div id="sb-wrap"></div>
   </section>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
   <script>
   (function(){
     var stories={
-      castle:{t:"Chhoti Princess ka Mahal",p:["Ek thi chhoti si princess, {n}. Uske mahal mein roz subah panchhi gaana gaate the.","Ek din {n} ne dekha, mahal ke bagiche mein ek chhota sa khargosh kho gaya tha.","{n} ne apni pyaari si smile se khargosh ko bulaya, aur use uske ghar tak pahuncha diya.","Poora mahal khush ho gaya! Sab bole — hamari princess sabse pyaari, sabse bahadur! 👑"]},
-      jungle:{t:"Jungle Safari Adventure",p:["{n} ek din jungle ki sair par nikli, apni chhoti si topi pehen kar.","Raaste mein hathi, bandar aur ek pyaara sa hiran {n} ke dost ban gaye.","Jab baarish aayi, sab dost ek bade ped ke neeche chhup gaye aur gaana gaaya.","Shaam ko {n} ghar lauti — jungle ke saare dost use bye-bye kehne aaye! 🦁"]},
-      space:{t:"Taaron ki Sair",p:["Raat ko {n} ne aasmaan ki taraf dekha aur ek taara use aankh maar raha tha.","{n} apne sapno ke rocket mein baith kar taaron ke beech pahunch gayi.","Chaand mama ne {n} ko doodh aur cookies khilayi, taaron ne lori sunayi.","Subah jab {n} jaagi, uske takiye par ek chhota sa chamakta taara rakha tha! 🚀"]},
-      sea:{t:"Samundar ke Dost",p:["{n} samundar kinare ret par khel rahi thi, tab ek chhoti machhli use bulane aayi.","Machhli ke saath {n} ne rang-birange seep aur moti dekhe.","Ek kachhue ne {n} ko apni peeth par bitha kar lehron ki sair karayi.","{n} ne vaada kiya — main roz samundar ke doston se milne aaungi! 🐠"]}
+      castle:{t:"Chhoti Princess ka Mahal",e:["🏰","🐰","💖","👑"],p:["Ek thi chhoti si princess, {n}. Uske mahal mein roz subah panchhi gaana gaate the.","Ek din {n} ne dekha, mahal ke bagiche mein ek chhota sa khargosh kho gaya tha.","{n} ne apni pyaari si smile se khargosh ko bulaya, aur use uske ghar tak pahuncha diya.","Poora mahal khush ho gaya! Sab bole — hamari princess sabse pyaari, sabse bahadur!"]},
+      jungle:{t:"Jungle Safari Adventure",e:["🌴","🐘","🌧️","🦁"],p:["{n} ek din jungle ki sair par nikli, apni chhoti si topi pehen kar.","Raaste mein hathi, bandar aur ek pyaara sa hiran {n} ke dost ban gaye.","Jab baarish aayi, sab dost ek bade ped ke neeche chhup gaye aur gaana gaaya.","Shaam ko {n} ghar lauti — jungle ke saare dost use bye-bye kehne aaye!"]},
+      space:{t:"Taaron ki Sair",e:["⭐","🚀","🌙","✨"],p:["Raat ko {n} ne aasmaan ki taraf dekha aur ek taara use aankh maar raha tha.","{n} apne sapno ke rocket mein baith kar taaron ke beech pahunch gayi.","Chaand mama ne {n} ko doodh aur cookies khilayi, taaron ne lori sunayi.","Subah jab {n} jaagi, uske takiye par ek chhota sa chamakta taara rakha tha!"]},
+      sea:{t:"Samundar ke Dost",e:["🏖️","🐠","🐢","🌊"],p:["{n} samundar kinare ret par khel rahi thi, tab ek chhoti machhli use bulane aayi.","Machhli ke saath {n} ne rang-birange seep aur moti dekhe.","Ek kachhue ne {n} ko apni peeth par bitha kar lehron ki sair karayi.","{n} ne vaada kiya — main roz samundar ke doston se milne aaungi!"]}
     };
     var photoUrl="";
-    document.getElementById('sb-photo').addEventListener('change',function(e){
-      var f=e.target.files[0]; if(f){ photoUrl=URL.createObjectURL(f); }
-    });
+    document.getElementById('sb-photo').addEventListener('change',function(e){var f=e.target.files[0];if(f)photoUrl=URL.createObjectURL(f);});
     document.getElementById('sb-make').addEventListener('click',function(){
       var name=(document.getElementById('sb-name').value||"Hansvi").trim()||"Hansvi";
       var s=stories[document.getElementById('sb-story').value];
-      var html='<div style="background:linear-gradient(135deg,#fff0f6,#e8f4ff);border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)">';
-      html+='<h3 style="text-align:center;margin:0 0 6px">'+s.t+'</h3><p style="text-align:center;margin:0 0 18px">Starring ⭐ '+name+' ⭐</p>';
-      if(photoUrl){ html+='<div style="text-align:center"><img src="'+photoUrl+'" alt="'+name+'" style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.15)"></div>'; }
-      s.p.forEach(function(page,i){ html+='<p style="font-size:1.08rem;line-height:1.7"><b>Page '+(i+1)+'.</b> '+page.split('{n}').join(name)+'</p>'; });
-      html+='<p style="text-align:center;font-weight:900">✨ The End ✨<br>Nazar na lage 🧿</p></div>';
-      document.getElementById('sb-book').innerHTML=html;
-      document.getElementById('sb-book').scrollIntoView({behavior:'smooth'});
+      var pages=[];
+      pages.push('<div class="sb-page"><div class="sb-emoji">📖</div><h3>'+s.t+'</h3><p>Starring ⭐ '+name+' ⭐</p>'+(photoUrl?'<img src="'+photoUrl+'" alt="'+name+'">':'<div class="sb-emoji">👶</div>')+'<p><b>Page palto 👉</b></p></div>');
+      s.p.forEach(function(page,i){pages.push('<div class="sb-page"><div class="sb-emoji">'+s.e[i]+'</div><p>'+page.split('{n}').join(name)+'</p><div class="sb-num">— '+(i+2)+' —</div></div>');});
+      pages.push('<div class="sb-page"><div class="sb-emoji">🎉</div><h3>The End</h3><p>'+name+' ki kahani khatm, par pyaar kabhi khatm nahi hota.</p><p><b>Nazar na lage 🧿</b></p></div>');
+      var wrap=document.getElementById('sb-wrap');
+      wrap.innerHTML='<div id="sb-book">'+pages.join('')+'</div><div class="sb-nav"><button id="sb-prev">⬅ Peeche</button><button id="sb-next">Aage ➡</button></div>';
+      try{
+        var pf=new St.PageFlip(document.getElementById('sb-book'),{width:420,height:520,size:'stretch',minWidth:280,maxWidth:560,minHeight:400,maxHeight:640,showCover:true,mobileScrollSupport:false});
+        pf.loadFromHTML(document.querySelectorAll('#sb-book .sb-page'));
+        document.getElementById('sb-prev').onclick=function(){pf.flipPrev();};
+        document.getElementById('sb-next').onclick=function(){pf.flipNext();};
+      }catch(err){
+        var idx=0,els=document.querySelectorAll('#sb-book .sb-page');
+        function show(){els.forEach(function(el,i){el.style.display=i===idx?'flex':'none';});}
+        show();
+        document.getElementById('sb-prev').onclick=function(){if(idx>0){idx--;show();}};
+        document.getElementById('sb-next').onclick=function(){if(idx<els.length-1){idx++;show();}};
+      }
+      wrap.scrollIntoView({behavior:'smooth'});
     });
   })();
   </script>
