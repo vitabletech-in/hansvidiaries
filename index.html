@@ -621,7 +621,7 @@
       s.p.forEach(function(page,i){pages.push('<div class="sb-page"><div class="sb-emoji">'+s.e[i]+'</div><p>'+page.split('{n}').join(name)+'</p><div class="sb-num">— '+(i+2)+' —</div></div>');});
       pages.push('<div class="sb-page"><div class="sb-emoji">🎉</div><h3>The End</h3><p>'+name+' ki kahani khatm, par pyaar kabhi khatm nahi hota.</p><p><b>Nazar na lage 🧿</b></p></div>');
       var wrap=document.getElementById('sb-wrap');
-      wrap.innerHTML='<div id="sb-book">'+pages.join('')+'</div><div class="sb-nav"><button id="sb-prev">⬅ Peeche</button><button id="sb-next">Aage ➡</button></div>';
+      wrap.innerHTML='<div id="sb-book">'+pages.join('')+'</div><div class="sb-nav"><button id="sb-prev">⬅ Peeche</button><button id="sb-next">Aage ➡</button><button id="sb-dl">⬇ Download PDF</button></div>';
       try{
         var pf=new St.PageFlip(document.getElementById('sb-book'),{width:420,height:520,size:'stretch',minWidth:280,maxWidth:560,minHeight:400,maxHeight:640,showCover:true,mobileScrollSupport:false});
         pf.loadFromHTML(document.querySelectorAll('#sb-book .sb-page'));
@@ -634,6 +634,15 @@
         document.getElementById('sb-prev').onclick=function(){if(idx>0){idx--;show();}};
         document.getElementById('sb-next').onclick=function(){if(idx<els.length-1){idx++;show();}};
       }
+      document.getElementById('sb-dl').onclick=function(){
+        var w=window.open('','_blank');
+        var html='<!DOCTYPE html><html><head><title>'+name+' ki Storybook</title><style>body{font-family:Georgia,serif;background:#fff8ee;color:#40260f;margin:0}.pg{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;page-break-after:always}h1{font-size:2.4rem}p{font-size:1.4rem;line-height:1.8;max-width:600px}img{width:260px;height:260px;object-fit:cover;border-radius:50%;border:8px solid #ffd3e4}.e{font-size:5rem}@media print{button{display:none}}</style></head><body>';
+        html+='<div class="pg"><div class="e">📖</div><h1>'+s.t+'</h1><p>Starring ⭐ '+name+' ⭐</p>'+(photoUrl?'<img src="'+photoUrl+'">':'<div class="e">👶</div>')+'</div>';
+        s.p.forEach(function(page,i){html+='<div class="pg"><div class="e">'+s.e[i]+'</div><p>'+page.split('{n}').join(name)+'</p><p>— '+(i+2)+' —</p></div>';});
+        html+='<div class="pg"><div class="e">🎉</div><h1>The End</h1><p>Nazar na lage 🧿</p><p>hansvidiaries.vitabletech.in</p></div>';
+        html+='<script>window.onload=function(){setTimeout(function(){window.print()},600)}<\/script></body></html>';
+        w.document.write(html); w.document.close();
+      };
       wrap.scrollIntoView({behavior:'smooth'});
     });
   })();
