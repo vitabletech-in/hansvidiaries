@@ -160,7 +160,6 @@ export function Hero() {
           <span className="portraitHandle">@hansvidiaries</span>
           <span className="portraitSticker">Hello, guys!</span>
         </div>
-        <figcaption><span>Portrait no. 03</span> That curious Hansvi look</figcaption>
       </m.figure>
     </section>
   );
