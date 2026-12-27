@@ -1,4 +1,4 @@
-# Hansvi Diaries — Next.js Website
+# Hansvi Diaries   Next.js Website
 
 Live: https://hansvidiaries.vitabletech.in/  
 Model portfolio: https://hansvidiaries.vitabletech.in/model/  

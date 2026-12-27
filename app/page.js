@@ -35,7 +35,7 @@ export default function Home() {
             <h2 id="daily-title">Reels par masti,<br />Shorts par <em>double masti</em></h2>
           </Reveal>
           <Reveal className="splitCopy">
-            <p className="lead">Instagram par daily cute moments aur YouTube par daily 3 Shorts—7 am, 12 pm aur 7 pm IST.</p>
+            <p className="lead">Instagram par daily cute moments aur YouTube par daily 3 Shorts 7 am, 12 pm aur 7 pm IST.</p>
             <div className="cta">
               <a className="btn" href="https://www.instagram.com/hansvidiaries/">Follow on Instagram <span aria-hidden="true">↗</span></a>
               <a className="btn secondary" href="https://www.youtube.com/@hansvidiaries">Visit YouTube <span aria-hidden="true">↗</span></a>
@@ -69,9 +69,37 @@ export default function Home() {
           <Reveal className="centerBox">
             <p className="eyebrow">Free storybook</p>
             <h2 id="storybook-title">Apne baby ki<br /><em>storybook banao</em></h2>
-            <p className="lead">Name, story aur optional cover photo choose karke ek simple storybook taiyaar karo.</p>
+            <p className="lead">Theme choose karo, Hinglish ya English padho, photo lagao, read-aloud sunao ya 6-page PDF book print karo.</p>
           </Reveal>
           <Storybook />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="parent-tools-title">
+        <div className="sectionInner">
+          <Reveal className="sectionHeading">
+            <div>
+              <p className="eyebrow">Free tools for parents</p>
+              <h2 id="parent-tools-title">Har din kaam aane wale<br /><em>little helpers</em></h2>
+            </div>
+            <p className="lead">No login, no ads, and everything runs privately on your phone or laptop.</p>
+          </Reveal>
+          <div className="parentToolsGrid">
+            <a className="parentToolCard tone-blush" href="/milestones/">
+              <span className="parentToolBadge">Free PNG Maker</span>
+              <span className="parentToolEmoji" aria-hidden="true">🎂</span>
+              <h3>Monthly Milestone Card Maker</h3>
+              <p>Apne baby ki photo, month (1–12M ya First Smile/Steps) aur date daal kar WhatsApp &amp; Instagram ready card download karo.</p>
+              <span className="textLink">Make a card <span aria-hidden="true">→</span></span>
+            </a>
+            <a className="parentToolCard tone-twilight" href="/sleep/">
+              <span className="parentToolBadge">Auto-fade Timer</span>
+              <span className="parentToolEmoji" aria-hidden="true">🌙</span>
+              <h3>Baby Sleep Soundboard</h3>
+              <p>Soft white noise, halki baarish, ocean waves aur rhythmic shush—15, 30 ya 60 min sleep timer ke saath.</p>
+              <span className="textLink">Open soundboard <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </div>
       </section>
 

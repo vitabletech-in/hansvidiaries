@@ -57,7 +57,7 @@ export default function Model() {
         <Reveal className="modelHeroCopy">
           <p className="eyebrow">Baby model portfolio · India</p>
           <h1 id="model-title">Hansvi,<br /><em>in every mood</em></h1>
-          <p className="lead">Studio portraits, natural expressions aur woh personality jo camera ko rukne par majboor kar de. Baby clothing, toys, skincare, diaper aur family brands ke liye available—hamesha baby ki comfort pehle.</p>
+          <p className="lead">Studio portraits, natural expressions aur woh personality jo camera ko rukne par majboor kar de. Baby clothing, toys, skincare, diaper aur family brands ke liye available hamesha baby ki comfort pehle.</p>
           <div className="cta">
             <a className="btn" href="https://www.instagram.com/hansvidiaries/">Brand enquiry via Instagram <span aria-hidden="true">↗</span></a>
             <a className="textLink" href="https://www.youtube.com/@hansvidiaries">Watch her videos <span aria-hidden="true">↗</span></a>
@@ -105,7 +105,7 @@ export default function Model() {
           <p className="eyebrow">Working with Hansvi</p>
           <h2 id="working-title" className="srOnly">Portfolio details</h2>
           <div className="features">
-            <Reveal><span>01</span><h3>Expressive faces</h3><p>Surprise, smile, side-glance aur attitude—natural moods that read clearly on camera.</p></Reveal>
+            <Reveal><span>01</span><h3>Expressive faces</h3><p>Surprise, smile, side-glance aur attitude natural moods that read clearly on camera.</p></Reveal>
             <Reveal><span>02</span><h3>Brand friendly</h3><p>Clothing, toys, baby care aur family products ke liye warm, natural photographs.</p></Reveal>
             <Reveal><span>03</span><h3>Parent managed</h3><p>Saari baatcheet parents se Instagram DM par, with Hansvi’s comfort first.</p></Reveal>
           </div>

@@ -1,5 +1,6 @@
 import './globals.css';
 import {Nav, SiteMotion} from '../components/Client';
+import {PwaManager} from '../components/PwaManager';
 
 const siteUrl = 'https://hansvidiaries.vitabletech.in';
 
@@ -30,6 +31,13 @@ export const metadata = {
   },
   robots: {index: true, follow: true},
   alternates: {canonical: '/'},
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Hansvi Diaries',
+    statusBarStyle: 'default',
+  },
+  formatDetection: {telephone: false},
   icons: {icon: '/favicon.ico', apple: '/apple-touch-icon.png'},
 };
 
@@ -57,6 +65,7 @@ export default function RootLayout({children}) {
         <a className="skipLink" href="#main-content">Skip to main content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
         <Nav />
+        <PwaManager />
         <SiteMotion>{children}</SiteMotion>
         <footer>
           <div className="footerInner">
@@ -66,6 +75,8 @@ export default function RootLayout({children}) {
             </div>
             <nav aria-label="Footer navigation">
               <a href="/model/">Model portfolio</a>
+              <a href="/milestones/">Milestone cards</a>
+              <a href="/sleep/">Sleep sounds</a>
               <a href="/#storybook">Storybook</a>
               <a href="https://www.instagram.com/hansvidiaries/">Instagram</a>
               <a href="https://www.youtube.com/@hansvidiaries">YouTube</a>

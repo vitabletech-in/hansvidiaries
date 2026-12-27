@@ -4,6 +4,8 @@ import Image from 'next/image';
 import {AnimatePresence, LazyMotion, m, useInView, useReducedMotion} from 'framer-motion';
 import {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
 import {photos} from '../data/photos';
+import {getStories} from './storyData';
+import {StoryArt} from './StoryArt';
 
 const loadMotion = () => import('./motion-features').then((module) => module.default);
 const ease = [0.22, 1, 0.36, 1];
@@ -56,9 +58,9 @@ function ExternalIcon() {
 const mobileDestinations = [
   {id: 'home', label: 'Home', href: '/#site-top', icon: 'M2.5 9.5 10 3l7.5 6.5M4.5 8v9h4v-5h3v5h4V8'},
   {id: 'portfolio', label: 'Portfolio', href: '/model/', icon: 'M5 3.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM3 13l4-4 3 3 2-2 5 5M12.5 7h.01'},
-  {id: 'storybook', label: 'Storybook', href: '/#storybook', icon: 'M10 5.5C8 4 5 4 3 4.5v11c2-.5 5-.5 7 1 2-1.5 5-1.5 7-1v-11c-2-.5-5-.5-7 1Zm0 0v11'},
-  {id: 'bingo', label: 'BINGO', href: '/#bingo', icon: 'M8 14V5l8-2v9M8 14c0 1-1.2 2-2.5 2S3 15.5 3 14.5s1.2-2 2.5-2S8 13 8 14Zm8-2c0 1-1.2 2-2.5 2S11 13.5 11 12.5s1.2-2 2.5-2 2.5.5 2.5 1.5Z'},
-  {id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/hansvidiaries/', icon: 'M6 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm7 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm1-4h.01'},
+  {id: 'milestones', label: 'Cards', href: '/milestones/', icon: 'M10 3.2l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L10 3.2Z'},
+  {id: 'sleep', label: 'Sleep', href: '/sleep/', icon: 'M13.8 3.2a6.8 6.8 0 1 0 3 10.6 5.6 5.6 0 1 1-3-10.6Z'},
+  {id: 'storybook', label: 'Story', href: '/#storybook', icon: 'M10 5.5C8 4 5 4 3 4.5v11c2-.5 5-.5 7 1 2-1.5 5-1.5 7-1v-11c-2-.5-5-.5-7 1Zm0 0v11'},
 ];
 
 function subscribeToLocation(onChange) {
@@ -72,9 +74,11 @@ function subscribeToLocation(onChange) {
 
 function getMobileDestination() {
   const {pathname, hash} = window.location;
-  if (pathname === '/model/' || pathname === '/model') return 'portfolio';
+  if (pathname.startsWith('/model')) return 'portfolio';
+  if (pathname.startsWith('/milestones')) return 'milestones';
+  if (pathname.startsWith('/sleep')) return 'sleep';
   if (pathname !== '/') return null;
-  if (hash === '#storybook' || hash === '#bingo') return hash.slice(1);
+  if (hash === '#storybook') return 'storybook';
   return 'home';
 }
 
@@ -111,8 +115,9 @@ export function Nav() {
           </a>
           <nav className="desktopNav" aria-label="Primary navigation">
             <a href="/model/">Model portfolio</a>
+            <a href="/milestones/">Milestones</a>
+            <a href="/sleep/">Sleep sounds</a>
             <a href="/#storybook">Storybook</a>
-            <a href="/#bingo">BINGO</a>
             <a className="navAction" href="https://www.instagram.com/hansvidiaries/">
               Instagram DM <ExternalIcon />
             </a>
@@ -135,7 +140,7 @@ export function Hero() {
         <p className="eyebrow">Parent-managed baby diary and model portfolio</p>
         <h1 id="hero-title">Tiny human.<br /><em>Big attitude.</em></h1>
         <p className="lead">
-          Hansvi ke everyday expressions, playful moments aur brand-ready baby model portfolio—sab ek warm little corner mein.
+          Hansvi ke everyday expressions, playful moments aur brand-ready baby model portfolio sab ek warm little corner mein.
         </p>
         <div className="cta">
           <a className="btn" href="/model/">View model portfolio <ArrowIcon /></a>
@@ -608,119 +613,369 @@ function PortraitViewer({photo, index, count, dismiss, move}) {
   );
 }
 
+function SpeakerIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 8h3l4-3.5v11L7 12H4zM14 7.5a3.5 3.5 0 0 1 0 5M16.2 5.3a6.5 6.5 0 0 1 0 9.4" />
+    </svg>
+  );
+}
+
 export function Storybook() {
   const [name, setName] = useState('Hansvi');
-  const [story, setStory] = useState('star');
+  const [from, setFrom] = useState('Mumma & Papa');
+  const [storyId, setStoryId] = useState('star');
+  const [lang, setLang] = useState('hinglish');
   const [page, setPage] = useState(0);
-  const [photo, setPhoto] = useState('');
+  const [photo, setPhoto] = useState('/images/model/hansvi-baby-model-02.jpg');
+  const [isObjectUrl, setIsObjectUrl] = useState(false);
   const [photoError, setPhotoError] = useState('');
+  const [canSpeak, setCanSpeak] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [copiedStory, setCopiedStory] = useState(false);
   const fileRef = useRef(null);
+  const touchStart = useRef(null);
   const direction = useRef(0);
   const reduced = useReducedMotion();
+
+  const stories = getStories(name, from);
+  const currentStory = stories.find((item) => item.id === storyId) || stories[0];
   const safeName = name.trim() || 'Baby';
 
-  const stories = {
-    star: ['Ek chhoti si star thi', 'Usne sabko smile karna sikhaya', 'Phir woh sapno mein chamakti hui so gayi'],
-    garden: ['Bagh mein rang-birange phool the', 'Ek titli uski dost ban gayi', 'Ghar aakar Mumma ko sab bataya'],
-    moon: ['Chand mama ne bulaya', 'Badal ki gaadi mein sair hui', 'Subah suraj ne good morning bola'],
-    bingo: ['BINGO gaana baja', 'Sab taaliyan bajane lage', `${safeName} muskura uthe aur rona band ho gaya`],
-  };
-  const pages = [`${safeName} ki kahani`, ...stories[story], 'The end—pyaar ke saath'];
+  const pages = [
+    {
+      type: 'cover',
+      badge: currentStory.badge,
+      heading: currentStory.coverTitle[lang],
+      text: currentStory.dedication[lang],
+      scene: `${currentStory.theme}-cover`,
+    },
+    ...currentStory.pages[lang].map((item) => ({type: 'story', ...item})),
+    {
+      type: 'end',
+      badge: lang === 'hinglish' ? 'The end' : 'The End',
+      heading: currentStory.ending[lang],
+      text: currentStory.dedication[lang],
+      scene: `${currentStory.theme}-end`,
+    },
+  ];
+
+  useEffect(() => {
+    setCanSpeak(typeof window !== 'undefined' && 'speechSynthesis' in window);
+  }, []);
 
   useEffect(() => () => {
-    if (photo) URL.revokeObjectURL(photo);
-  }, [photo]);
+    if (isObjectUrl && photo) URL.revokeObjectURL(photo);
+  }, [isObjectUrl, photo]);
+
+  useEffect(() => () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, []);
+
+  function stopSpeaking() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  }
+
+  function selectStory(nextId) {
+    stopSpeaking();
+    direction.current = 0;
+    setStoryId(nextId);
+    setPage(0);
+    setCopiedStory(false);
+  }
+
+  function toggleLang(nextLang) {
+    stopSpeaking();
+    setLang(nextLang);
+    setCopiedStory(false);
+  }
 
   function choosePhoto(event) {
     const file = event.target.files?.[0];
     if (!file) return;
     setPhotoError('');
+    if (isObjectUrl && photo) URL.revokeObjectURL(photo);
     setPhoto(URL.createObjectURL(file));
+    setIsObjectUrl(true);
+    direction.current = 0;
+    setPage(0);
+  }
+
+  function useHansviPhoto() {
+    setPhotoError('');
+    if (isObjectUrl && photo) URL.revokeObjectURL(photo);
+    setPhoto('/images/model/hansvi-baby-model-02.jpg');
+    setIsObjectUrl(false);
+    if (fileRef.current) fileRef.current.value = '';
     direction.current = 0;
     setPage(0);
   }
 
   function clearPhoto() {
+    if (isObjectUrl && photo) URL.revokeObjectURL(photo);
     setPhoto('');
-    fileRef.current.value = '';
+    setIsObjectUrl(false);
+    if (fileRef.current) fileRef.current.value = '';
   }
 
   function turnPage(step) {
+    stopSpeaking();
     direction.current = step;
     setPage((current) => Math.max(0, Math.min(current + step, pages.length - 1)));
   }
 
+  function jumpToPage(target) {
+    stopSpeaking();
+    direction.current = target > page ? 1 : -1;
+    setPage(target);
+  }
+
+  function readAloud() {
+    if (!canSpeak) return;
+    if (speaking) {
+      stopSpeaking();
+      return;
+    }
+    const active = pages[page];
+    const utterance = new SpeechSynthesisUtterance(`${active.heading}. ${active.text}`);
+    utterance.lang = lang === 'hinglish' ? 'en-IN' : 'en-US';
+    utterance.rate = 0.88;
+    utterance.pitch = 1.05;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  async function copyFullStory() {
+    const lines = [
+      `${currentStory.emoji} ${currentStory.coverTitle[lang]}`,
+      '',
+      ...currentStory.pages[lang].map((p, i) => `${i + 1}. ${p.heading}\n${p.text}`),
+      '',
+      currentStory.ending[lang],
+      currentStory.dedication[lang],
+    ];
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+    }
+    setCopiedStory(true);
+    window.setTimeout(() => setCopiedStory(false), 3000);
+  }
+
+  const activePage = pages[page];
+
   return (
     <div className="storyBox">
-      <div className="controls">
-        <label>
-          <span>Baby&apos;s name</span>
-          <input value={name} maxLength={24} onChange={(event) => setName(event.target.value)} />
-        </label>
-        <label>
-          <span>Choose a story</span>
-          <select value={story} onChange={(event) => {
-            direction.current = 0;
-            setStory(event.target.value);
-            setPage(0);
-          }}>
-            <option value="star">Chhoti Star</option>
-            <option value="garden">Bagh ki Sair</option>
-            <option value="moon">Chand Mama</option>
-            <option value="bingo">BINGO Dost</option>
-          </select>
-        </label>
-        <label>
-          <span>Cover photo <small>optional</small></span>
-          <input ref={fileRef} type="file" accept="image/*" onChange={choosePhoto} />
-        </label>
+      <div className="storyPicker" role="group" aria-label="Choose a storybook theme">
+        {stories.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`storyChoice theme-${item.theme}${item.id === storyId ? ' isActive' : ''}`}
+            aria-pressed={item.id === storyId}
+            onClick={() => selectStory(item.id)}
+          >
+            <span className="storyChoiceTop">
+              <span className="storyChoiceEmoji" aria-hidden="true">{item.emoji}</span>
+              <span className="storyChoiceBadge">{item.badge}</span>
+            </span>
+            <strong>{item.title[lang]}</strong>
+            <small>{item.subtitle[lang]}</small>
+          </button>
+        ))}
       </div>
 
-      {photo && <button type="button" className="textLink removePhoto" onClick={clearPhoto}>Remove cover photo</button>}
-      {photoError && <p className="note" role="status">{photoError}</p>}
+      <div className="storyControlsCard">
+        <div className="controls">
+          <label>
+            <span>Baby&apos;s name</span>
+            <input value={name} maxLength={24} placeholder="Hansvi" onChange={(event) => setName(event.target.value)} />
+          </label>
+          <label>
+            <span>With love from</span>
+            <input value={from} maxLength={32} placeholder="Mumma & Papa" onChange={(event) => setFrom(event.target.value)} />
+          </label>
+          <label>
+            <span>Cover photo <small>stays on device</small></span>
+            <input ref={fileRef} type="file" accept="image/*" onChange={choosePhoto} />
+          </label>
+        </div>
 
-      <article className="bookPage bookPreview">
-        <div className="srOnly" role="status">Page {page + 1} of {pages.length}. {pages[page]}</div>
-        <AnimatePresence key={story} initial={false} mode="wait" custom={reduced ? 0 : direction.current}>
-          <m.div
-            className="bookPageInner"
-            key={page}
-            custom={reduced ? 0 : direction.current}
-            variants={pageTurn}
-            initial="enter"
-            animate="open"
-            exit="exit"
-          >
-            <span className="pageNumber">Page {page + 1} of {pages.length}</span>
-            {photo && page === 0 && (
-              <img src={photo} alt={`${safeName}'s storybook cover`} onError={() => {
-                clearPhoto();
-                setPhotoError('This photo could not be opened. Choose another image.');
-              }} />
+        <div className="storySubControls">
+          <div className="langToggle" role="group" aria-label="Story language">
+            <button type="button" className={lang === 'hinglish' ? 'isActive' : ''} aria-pressed={lang === 'hinglish'} onClick={() => toggleLang('hinglish')}>
+              Hinglish
+            </button>
+            <button type="button" className={lang === 'english' ? 'isActive' : ''} aria-pressed={lang === 'english'} onClick={() => toggleLang('english')}>
+              English
+            </button>
+          </div>
+          <div className="photoQuickActions">
+            {photo !== '/images/model/hansvi-baby-model-02.jpg' && (
+              <button type="button" className="textLink" onClick={useHansviPhoto}>Use Hansvi&apos;s photo</button>
             )}
-            <h3>{pages[page]}</h3>
-          </m.div>
-        </AnimatePresence>
-      </article>
+            {photo && (
+              <button type="button" className="textLink" onClick={clearPhoto}>Remove photo</button>
+            )}
+          </div>
+        </div>
+        {photoError && <p className="note" role="status">{photoError}</p>}
+      </div>
+
+      <div
+        className={`bookStage theme-${currentStory.theme}`}
+        tabIndex={0}
+        aria-label="Interactive storybook preview. Use left and right arrow keys to turn pages."
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight' && page < pages.length - 1) turnPage(1);
+          if (event.key === 'ArrowLeft' && page > 0) turnPage(-1);
+        }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = event.touches.length === 1 ? {x: touch.clientX, y: touch.clientY} : null;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          const touch = event.changedTouches[0];
+          touchStart.current = null;
+          if (!start || !touch) return;
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && page < pages.length - 1) turnPage(1);
+            if (dx > 0 && page > 0) turnPage(-1);
+          }
+        }}
+      >
+        <div className="bookStack" aria-hidden="true" />
+        <article className="bookPage bookPreview">
+          <div className="srOnly" role="status">
+            Page {page + 1} of {pages.length}. {activePage.heading}. {activePage.text}
+          </div>
+          <AnimatePresence key={`${storyId}-${lang}`} initial={false} mode="wait" custom={reduced ? 0 : direction.current}>
+            <m.div
+              className={`bookPageInner is-${activePage.type}`}
+              key={page}
+              custom={reduced ? 0 : direction.current}
+              variants={pageTurn}
+              initial="enter"
+              animate="open"
+              exit="exit"
+            >
+              <div className="bookPageTop">
+                <span className="bookChapter">
+                  {activePage.type === 'cover' ? `${currentStory.emoji} ${activePage.badge}` : activePage.type === 'end' ? activePage.badge : `${currentStory.title[lang]}`}
+                </span>
+                <span className="pageNumber">{page + 1} / {pages.length}</span>
+              </div>
+
+              {activePage.type === 'cover' ? (
+                photo ? (
+                  <div className="bookCoverPhotoWrap">
+                    <img
+                      src={photo}
+                      alt={`${safeName}'s storybook cover`}
+                      onError={() => {
+                        clearPhoto();
+                        setPhotoError('This photo could not be opened. Choose another image.');
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <StoryArt scene={activePage.scene} theme={currentStory.theme} />
+                )
+              ) : (
+                <StoryArt scene={activePage.scene} theme={currentStory.theme} />
+              )}
+
+              <div className="bookCopy">
+                <h3>{activePage.heading}</h3>
+                <p>{activePage.text}</p>
+              </div>
+
+              <div className="bookPageDots" aria-hidden="true">
+                {pages.map((_, idx) => (
+                  <span key={idx} className={idx === page ? 'isActive' : ''} />
+                ))}
+              </div>
+            </m.div>
+          </AnimatePresence>
+        </article>
+      </div>
+
+      <div className="pageDotsNav" role="tablist" aria-label="Jump to storybook page">
+        {pages.map((p, idx) => (
+          <button
+            key={idx}
+            type="button"
+            role="tab"
+            aria-selected={idx === page}
+            aria-label={`Go to page ${idx + 1}: ${p.heading}`}
+            className={`pageDotBtn${idx === page ? ' isActive' : ''}`}
+            onClick={() => jumpToPage(idx)}
+          >
+            {idx === 0 ? 'Cover' : idx === pages.length - 1 ? 'End' : idx + 1}
+          </button>
+        ))}
+      </div>
 
       <div className="storybookActions">
         <button type="button" className="btn secondary" disabled={page === 0} onClick={() => turnPage(-1)}>
           <ArrowIcon direction="left" /> Previous
         </button>
         <button type="button" className="btn" disabled={page === pages.length - 1} onClick={() => turnPage(1)}>
-          Next <ArrowIcon />
+          {page === 0 ? 'Start reading' : 'Next page'} <ArrowIcon />
         </button>
-        <button type="button" className="btn secondary printButton" onClick={() => window.print()}>Print or save as PDF</button>
+        {canSpeak && (
+          <button type="button" className={`btn secondary${speaking ? ' isSpeaking' : ''}`} onClick={readAloud}>
+            <SpeakerIcon /> {speaking ? 'Stop reading' : 'Read aloud'}
+          </button>
+        )}
+        <button type="button" className="btn secondary" onClick={copyFullStory}>
+          {copiedStory ? <CheckIcon /> : <CopyIcon />} {copiedStory ? 'Story copied!' : 'Copy story'}
+        </button>
+        <button type="button" className="btn secondary printButton" onClick={() => window.print()}>
+          <PrintIcon /> Save PDF book
+        </button>
       </div>
-      <p className="note">Your photo stays on this device and is never uploaded.</p>
+      <p className="note">Personalize, read aloud at bedtime, copy to WhatsApp, or print a 6-page keepsake PDF. Uploaded photos stay strictly on your device.</p>
 
       <div className="printBook">
-        {pages.map((text, i) => (
-          <article className="bookPage" key={i}>
-            <div className="bookPageInner">
-              <span className="pageNumber">Page {i + 1} of {pages.length}</span>
-              {photo && i === 0 && <img src={photo} alt={`${safeName}'s storybook cover`} />}
-              <h3>{text}</h3>
+        {pages.map((p, i) => (
+          <article className={`bookPage theme-${currentStory.theme}`} key={i}>
+            <div className={`bookPageInner is-${p.type}`}>
+              <div className="bookPageTop">
+                <span className="bookChapter">{p.type === 'cover' ? currentStory.badge : p.type === 'end' ? p.badge : currentStory.title[lang]}</span>
+                <span className="pageNumber">Page {i + 1} of {pages.length}</span>
+              </div>
+              {p.type === 'cover' && photo ? (
+                <div className="bookCoverPhotoWrap">
+                  <img src={photo} alt={`${safeName}'s storybook cover`} />
+                </div>
+              ) : (
+                <StoryArt scene={p.scene} theme={currentStory.theme} />
+              )}
+              <div className="bookCopy">
+                <h3>{p.heading}</h3>
+                <p>{p.text}</p>
+              </div>
             </div>
           </article>
         ))}
