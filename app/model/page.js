@@ -4,26 +4,51 @@ import {photos} from '../../data/photos';
 
 export const metadata = {
   title: 'Baby Model Portfolio for Brands in India',
-  description: 'Explore Hansvi’s parent-managed baby model portfolio with expressive studio and natural portraits for clothing, toys, skincare and family brands in India.',
+  description: 'Explore Hansvi’s parent-managed baby model portfolio with expressive studio and winter portraits for clothing, toys, skincare and family brands in India.',
   alternates: {canonical: '/model/'},
   openGraph: {
     title: 'Hansvi’s Baby Model Portfolio',
-    description: 'Expressive studio and natural portraits for family and baby brands. Parent-managed enquiries via Instagram.',
+    description: 'Expressive studio and winter portraits for family and baby brands. Parent-managed enquiries via Instagram.',
     url: '/model/',
     images: [{url: '/images/model/hansvi-baby-model-02.jpg', width: 1000, height: 1250, alt: 'Hansvi in a front-facing studio portrait'}],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hansvi’s Baby Model Portfolio',
+    description: 'Expressive studio and winter portraits for family and baby brands in India.',
+    images: ['/images/model/hansvi-baby-model-02.jpg'],
   },
 };
 
 export default function Model() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'ImageGallery',
-    name: 'Hansvi Baby Model Portfolio',
-    url: 'https://hansvidiaries.vitabletech.in/model/',
-    description: 'A parent-managed baby model portfolio for brand collaborations in India.',
-    creator: {'@type': 'Person', name: 'Hansvi Singh'},
-    numberOfItems: photos.length,
-  };
+  const siteUrl = 'https://hansvidiaries.vitabletech.in';
+  const schema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ImageGallery',
+      name: 'Hansvi Baby Model Portfolio',
+      url: `${siteUrl}/model/`,
+      description: 'A parent-managed baby model portfolio for brand collaborations in India.',
+      creator: {'@type': 'Person', name: 'Hansvi Singh'},
+      numberOfItems: photos.length,
+      image: photos.map((photo) => ({
+        '@type': 'ImageObject',
+        contentUrl: `${siteUrl}${photo.src}`,
+        name: photo.title,
+        caption: photo.alt,
+        width: photo.width,
+        height: photo.height,
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/`},
+        {'@type': 'ListItem', position: 2, name: 'Model Portfolio', item: `${siteUrl}/model/`},
+      ],
+    },
+  ];
 
   return (
     <main id="main-content" className="modelPage">

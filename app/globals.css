@@ -1852,10 +1852,12 @@ body > footer {
     color: var(--accent);
   }
 
-  .lookbookHeader h1 {
+  .lookbookHeader .lookbookTitle {
     margin: 0 0 4px;
     font-size: 28px;
+    font-weight: 800;
     line-height: 1.05;
+    color: var(--ink);
   }
 
   .lookbookHeader p {

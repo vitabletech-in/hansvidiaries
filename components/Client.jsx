@@ -435,7 +435,7 @@ export function Gallery({limit, enableTools = false}) {
           <div className="lookbookHeader">
             <div>
               <p className="lookbookEyebrow">Hansvi Diaries · Brand Lookbook</p>
-              <h1>Hansvi Singh</h1>
+              <p className="lookbookTitle">Hansvi Singh</p>
               <p>Parent-managed baby model portfolio · India · Enquiries via Instagram DM @hansvidiaries</p>
             </div>
             <div className="lookbookFacts">
