@@ -1,0 +1,44 @@
+name: Deploy v2
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip v2 to root and commit
+        run: |
+          set -e
+          ZIP=hansvi-next-deploy-v2.zip
+          if [ ! -f "$ZIP" ]; then echo "No zip, nothing to do"; exit 0; fi
+          cp CNAME /tmp/CNAME.bak 2>/dev/null || true
+          cp .nojekyll /tmp/nojekyll.bak 2>/dev/null || true
+          rm -rf /tmp/unzipped && mkdir -p /tmp/unzipped
+          unzip -q "$ZIP" -d /tmp/unzipped
+          echo "Zip contents:"; find /tmp/unzipped -maxdepth 2 | head -n 100
+          SRC=/tmp/unzipped
+          if [ -f /tmp/unzipped/out/index.html ]; then SRC=/tmp/unzipped/out;
+          elif [ ! -f /tmp/unzipped/index.html ]; then
+            FOUND=$(find /tmp/unzipped -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$FOUND" ]; then SRC=$(dirname "$FOUND"); fi
+          fi
+          echo "Deploying from: $SRC"
+          test -f "$SRC/index.html"
+          rm -rf _next 404 model images
+          rm -f 404.html index.html index.txt robots.txt sitemap.xml
+          cp -a "$SRC"/. .
+          if [ -f /tmp/CNAME.bak ]; then cp /tmp/CNAME.bak CNAME; fi
+          if [ -f /tmp/nojekyll.bak ]; then cp /tmp/nojekyll.bak .nojekyll; else touch .nojekyll; fi
+          rm -f "$ZIP" .github/workflows/deploy-v2.yml
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Deploy v2 (webp gallery) to root"
+          git push
