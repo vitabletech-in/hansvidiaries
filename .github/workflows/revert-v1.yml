@@ -1,0 +1,30 @@
+name: Revert to v1
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore tree of bb7ba5c and commit
+        run: |
+          set -e
+          git rev-parse bb7ba5c
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          git checkout bb7ba5c -- .
+          ls -la
+          test -f index.html && test -f CNAME && test -f .nojekyll
+          cat CNAME
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Already at bb7ba5c tree"; exit 0; fi
+          git commit -m "Revert to bb7ba5c (v1 Next site)"
+          git push
