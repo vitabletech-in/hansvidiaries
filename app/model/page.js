@@ -26,7 +26,7 @@ export default function Model() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="modelPage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
       <section className="modelHero" aria-labelledby="model-title">
         <Reveal className="modelHeroCopy">
@@ -53,16 +53,25 @@ export default function Model() {
         </Reveal>
       </section>
 
-      <section className="section" aria-labelledby="gallery-title">
+      <section className="compStrip" aria-label="Model quick facts for brands">
+        <div className="sectionInner compStripInner">
+          <div><span>Availability</span><strong>India · Parent-managed</strong></div>
+          <div><span>Categories</span><strong>Clothing · Toys · Baby Care</strong></div>
+          <div><span>Formats</span><strong>Stills · Reels · Shorts</strong></div>
+          <div><span>Priority</span><strong>Baby’s comfort first</strong></div>
+        </div>
+      </section>
+
+      <section className="section" id="gallery" aria-labelledby="gallery-title">
         <div className="sectionInner">
           <Reveal className="sectionHeading">
             <div>
               <p className="eyebrow">{photos.length} selected portraits</p>
               <h2 id="gallery-title">Portfolio <em>gallery</em></h2>
             </div>
-            <p className="lead">Select any photograph to see the full portrait. Every image is shown uncropped in the expanded view.</p>
+            <p className="lead">Filter by look, tap the heart to shortlist favourites for a brand enquiry, or save a printable PDF lookbook.</p>
           </Reveal>
-          <Gallery />
+          <Gallery enableTools />
         </div>
       </section>
 

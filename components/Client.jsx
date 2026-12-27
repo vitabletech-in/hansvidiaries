@@ -165,50 +165,318 @@ export function Hero() {
   );
 }
 
-export function Gallery({limit}) {
+function HeartIcon({filled = false}) {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true" style={filled ? {fill: 'currentColor'} : undefined}>
+      <path d="M10 16.5s-6-3.7-6-8.2A3.3 3.3 0 0 1 7.3 5c1.1 0 2.1.6 2.7 1.5A3.3 3.3 0 0 1 12.7 5 3.3 3.3 0 0 1 16 8.3c0 4.5-6 8.2-6 8.2Z" />
+    </svg>
+  );
+}
+
+function PrintIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M6 7V3h8v4M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A2.5 2.5 0 0 1 4.5 7h11A2.5 2.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M6 11h8v6H6z" />
+    </svg>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M7 7h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 15 17H7a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 7 7ZM4.5 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3h8a1.5 1.5 0 0 1 1.5 1.5V5" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4.5 10.5 8 14l7.5-8" />
+    </svg>
+  );
+}
+
+const SHORTLIST_KEY = 'hansvi-brand-shortlist';
+
+function slugifyTag(tag) {
+  return tag.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function Gallery({limit, enableTools = false}) {
   const [index, setIndex] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [savedSrcs, setSavedSrcs] = useState([]);
+  const [copied, setCopied] = useState(false);
   const openerRef = useRef(null);
-  const list = limit ? photos.slice(0, limit) : photos;
+  const reduced = useReducedMotion();
+
+  const tags = enableTools ? [...new Set(photos.map((p) => p.tag))] : [];
+  const baseList = limit ? photos.slice(0, limit) : photos;
+  const savedPhotos = enableTools ? photos.filter((p) => savedSrcs.includes(p.src)) : [];
+
+  const list = !enableTools
+    ? baseList
+    : activeFilter === 'all'
+      ? photos
+      : activeFilter === 'shortlist'
+        ? savedPhotos
+        : photos.filter((p) => slugifyTag(p.tag) === activeFilter);
+
+  useEffect(() => {
+    if (!enableTools) return;
+    try {
+      const raw = window.localStorage.getItem(SHORTLIST_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter((src) => photos.some((p) => p.src === src));
+          setSavedSrcs(valid);
+        }
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+
+    const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+    if (hash === 'shortlist') {
+      setActiveFilter('shortlist');
+    } else if (tags.some((tag) => slugifyTag(tag) === hash)) {
+      setActiveFilter(hash);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enableTools]);
+
+  useEffect(() => {
+    if (!enableTools || activeFilter !== 'shortlist') return;
+    if (savedSrcs.length === 0) selectFilter('all');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedSrcs.length, activeFilter, enableTools]);
+
+  function selectFilter(next) {
+    setActiveFilter(next);
+    setIndex(null);
+    if (!enableTools) return;
+    const url = new URL(window.location.href);
+    url.hash = next === 'all' ? '' : next;
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+
+  function toggleSaved(src) {
+    setCopied(false);
+    setSavedSrcs((prev) => {
+      const next = prev.includes(src) ? prev.filter((item) => item !== src) : [...prev, src];
+      try {
+        window.localStorage.setItem(SHORTLIST_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors.
+      }
+      return next;
+    });
+  }
+
+  function clearShortlist() {
+    setCopied(false);
+    setSavedSrcs([]);
+    try {
+      window.localStorage.removeItem(SHORTLIST_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  async function copyEnquiry() {
+    const lines = [
+      'Hi @hansvidiaries! We’d love to enquire about a brand collaboration with Hansvi.',
+      '',
+      'Selected portraits:',
+      ...savedPhotos.map((p) => `- ${p.title} (${p.tag})`),
+      '',
+      'Portfolio: https://hansvidiaries.vitabletech.in/model/',
+    ];
+    const message = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(message);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = message;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 3200);
+  }
 
   function dismiss() {
     setIndex(null);
     requestAnimationFrame(() => openerRef.current?.focus({preventScroll: true}));
   }
 
+  const filterLabel = activeFilter === 'all'
+    ? `Showing all ${photos.length} portraits`
+    : activeFilter === 'shortlist'
+      ? `Showing ${list.length} shortlisted portrait${list.length === 1 ? '' : 's'}`
+      : `Showing ${list.length} of ${photos.length} portraits`;
+
   return (
     <>
-      <div className="grid">
-        {list.map((photo, position) => (
-          <button
-            key={photo.src}
-            className="photoCard"
-            onClick={(event) => {
-              openerRef.current = event.currentTarget;
-              setIndex(position);
-            }}
-            aria-label={`Open ${photo.title} portrait`}
-            aria-haspopup="dialog"
-          >
-            <span className="photoImage">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                fetchPriority="low"
-              />
-              <span className="photoCategory">{photo.tag}</span>
-              <span className="photoOpen" aria-hidden="true"><ExternalIcon /></span>
-            </span>
-            <span className="photoCaption">
-              <strong>{photo.title}</strong>
-            </span>
-          </button>
-        ))}
+      {enableTools && (
+        <div className="galleryToolbar">
+          <div className="filterBar" role="group" aria-label="Filter portraits by look">
+            <button
+              type="button"
+              className={`filterPill${activeFilter === 'all' ? ' isActive' : ''}`}
+              aria-pressed={activeFilter === 'all'}
+              onClick={() => selectFilter('all')}
+            >
+              All <span>{photos.length}</span>
+            </button>
+            {tags.map((tag) => {
+              const slug = slugifyTag(tag);
+              const count = photos.filter((p) => p.tag === tag).length;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`filterPill${activeFilter === slug ? ' isActive' : ''}`}
+                  aria-pressed={activeFilter === slug}
+                  onClick={() => selectFilter(slug)}
+                >
+                  {tag} <span>{count}</span>
+                </button>
+              );
+            })}
+            {savedPhotos.length > 0 && (
+              <button
+                type="button"
+                className={`filterPill filterShortlist${activeFilter === 'shortlist' ? ' isActive' : ''}`}
+                aria-pressed={activeFilter === 'shortlist'}
+                onClick={() => selectFilter('shortlist')}
+              >
+                <HeartIcon filled /> Shortlist <span>{savedPhotos.length}</span>
+              </button>
+            )}
+          </div>
+          <div className="toolbarMeta">
+            <p className="filterCount" aria-live="polite">{filterLabel}</p>
+            <button type="button" className="btn secondary compactBtn" onClick={() => window.print()}>
+              <PrintIcon /> Save lookbook PDF
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className={`grid${enableTools ? ' gridFiltered' : ''}`}>
+        {list.map((photo, position) => {
+          const isSaved = enableTools && savedSrcs.includes(photo.src);
+          const cardButton = (
+            <button
+              type="button"
+              className="photoCard"
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setIndex(position);
+              }}
+              aria-label={`Open ${photo.title} portrait`}
+              aria-haspopup="dialog"
+            >
+              <span className="photoImage">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  fetchPriority="low"
+                />
+                <span className="photoCategory">{photo.tag}</span>
+                <span className="photoOpen" aria-hidden="true"><ExternalIcon /></span>
+              </span>
+              <span className="photoCaption">
+                <strong>{photo.title}</strong>
+              </span>
+            </button>
+          );
+
+          if (!enableTools) {
+            return <div key={photo.src} className="photoSlot">{cardButton}</div>;
+          }
+
+          return (
+            <m.article
+              key={`${activeFilter}-${photo.src}`}
+              className="photoCardWrap"
+              initial={reduced ? false : {opacity: 0, y: 10}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.28, delay: Math.min(position * 0.025, 0.2), ease}}
+            >
+              {cardButton}
+              <button
+                type="button"
+                className={`photoSave${isSaved ? ' isSaved' : ''}`}
+                aria-pressed={isSaved}
+                aria-label={isSaved ? `Remove ${photo.title} from brand shortlist` : `Save ${photo.title} to brand shortlist`}
+                title={isSaved ? 'Remove from shortlist' : 'Save for brand enquiry'}
+                onClick={() => toggleSaved(photo.src)}
+              >
+                <HeartIcon filled={isSaved} />
+              </button>
+            </m.article>
+          );
+        })}
       </div>
 
-      {index !== null && (
+      {enableTools && (
+        <div className="printLookbook" aria-hidden="true">
+          <div className="lookbookHeader">
+            <div>
+              <p className="lookbookEyebrow">Hansvi Diaries · Brand Lookbook</p>
+              <h1>Hansvi Singh</h1>
+              <p>Parent-managed baby model portfolio · India · Enquiries via Instagram DM @hansvidiaries</p>
+            </div>
+            <div className="lookbookFacts">
+              <div><strong>Categories</strong><span>Clothing · Toys · Baby Care</span></div>
+              <div><strong>Formats</strong><span>Stills · Reels · Shorts</span></div>
+              <div><strong>Portraits</strong><span>{list.length} selected</span></div>
+            </div>
+          </div>
+          <div className="lookbookGrid">
+            {list.map((photo) => (
+              <figure key={photo.src} className="lookbookItem">
+                <img src={photo.src} alt={photo.alt} />
+                <figcaption><strong>{photo.title}</strong><span>{photo.tag}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {enableTools && savedPhotos.length > 0 && (
+        <aside className="shortlistBar" aria-label="Brand shortlist actions">
+          <div className="shortlistSummary">
+            <HeartIcon filled />
+            <span><strong>{savedPhotos.length}</strong> portrait{savedPhotos.length === 1 ? '' : 's'} saved</span>
+          </div>
+          <div className="shortlistActions">
+            <button type="button" className="btn compactBtn shortlistCopy" onClick={copyEnquiry}>
+              {copied ? <CheckIcon /> : <CopyIcon />}
+              <span>{copied ? 'Copied!' : 'Copy DM message'}</span>
+            </button>
+            <a className="btn secondary compactBtn" href="https://www.instagram.com/hansvidiaries/">
+              Instagram DM <ExternalIcon />
+            </a>
+            <button type="button" className="shortlistClear" onClick={clearShortlist} aria-label="Clear shortlist">
+              Clear
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {index !== null && list[index] && (
         <PortraitViewer
           photo={list[index]}
           index={index}
