@@ -97,6 +97,9 @@ export default function Model() {
             <p className="lead">Filter by look, tap the heart to shortlist favourites for a brand enquiry, or save a printable PDF lookbook.</p>
           </Reveal>
           <Gallery enableTools />
+          <p className="copyrightNotice" role="note">
+            <strong>© 2026 VitableTech · All images protected.</strong> Public availability does not grant permission to copy, download, repost, edit, or use any photograph for your own purpose or AI training without prior written permission. See <a href="/terms/">Terms &amp; Copyright</a>.
+          </p>
         </div>
       </section>
 

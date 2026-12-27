@@ -397,6 +397,8 @@ export function Gallery({limit, enableTools = false}) {
                   height={photo.height}
                   loading="lazy"
                   fetchPriority="low"
+                  draggable={false}
+                  onContextMenu={(event) => event.preventDefault()}
                 />
                 <span className="photoCategory">{photo.tag}</span>
                 <span className="photoOpen" aria-hidden="true"><ExternalIcon /></span>
@@ -442,6 +444,7 @@ export function Gallery({limit, enableTools = false}) {
               <p className="lookbookEyebrow">Hansvi Diaries · Brand Lookbook</p>
               <p className="lookbookTitle">Hansvi Singh</p>
               <p>Parent-managed baby model portfolio · India · Enquiries via Instagram DM @hansvidiaries</p>
+              <p>© 2026 VitableTech · Preview only — no reuse, repost, or editing without prior written permission.</p>
             </div>
             <div className="lookbookFacts">
               <div><strong>Categories</strong><span>Clothing · Toys · Baby Care</span></div>
@@ -591,6 +594,7 @@ function PortraitViewer({photo, index, count, dismiss, move}) {
                 height={photo.height}
                 loading="eager"
                 draggable={false}
+                onContextMenu={(event) => event.preventDefault()}
                 onError={() => setFailedSrc(photo.src)}
               />
             </m.div>

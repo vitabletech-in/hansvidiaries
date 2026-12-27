@@ -7,5 +7,7 @@ export default function sitemap() {
     {url: 'https://hansvidiaries.vitabletech.in/model/', lastModified, changeFrequency: 'weekly', priority: 0.9},
     {url: 'https://hansvidiaries.vitabletech.in/milestones/', lastModified, changeFrequency: 'monthly', priority: 0.8},
     {url: 'https://hansvidiaries.vitabletech.in/sleep/', lastModified, changeFrequency: 'monthly', priority: 0.8},
+    {url: 'https://hansvidiaries.vitabletech.in/privacy/', lastModified, changeFrequency: 'yearly', priority: 0.3},
+    {url: 'https://hansvidiaries.vitabletech.in/terms/', lastModified, changeFrequency: 'yearly', priority: 0.3},
   ];
 }

@@ -78,6 +78,8 @@ export default function RootLayout({children}) {
               <a href="/milestones/">Milestone cards</a>
               <a href="/sleep/">Sleep sounds</a>
               <a href="/#storybook">Storybook</a>
+              <a href="/privacy/">Privacy policy</a>
+              <a href="/terms/">Terms &amp; copyright</a>
               <a href="https://www.instagram.com/hansvidiaries/">Instagram</a>
               <a href="https://www.youtube.com/@hansvidiaries">YouTube</a>
             </nav>
@@ -85,6 +87,12 @@ export default function RootLayout({children}) {
               <p>Brand enquiries via Instagram DM</p>
               <p>Built by <a href="https://vitabletech.in/">VitableTech</a></p>
             </div>
+          </div>
+          <div className="footerLegal">
+            <p>
+              © 2026 <a href="https://vitabletech.in/">VitableTech</a> · Hansvi Diaries. All rights reserved. Public visibility does not permit downloading, reposting, or reusing any image or asset without written permission.{' '}
+              <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms &amp; Copyright</a>
+            </p>
           </div>
         </footer>
       </body>
