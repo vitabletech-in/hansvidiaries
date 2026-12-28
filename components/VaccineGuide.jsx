@@ -62,7 +62,9 @@ const SCHEDULE = [
     ageNote: 'Crucial milestone visit',
     vaccines: [
       {id: 'mmr-1', name: 'MR / MMR-1', track: 'uip', route: 'Injection', why: 'UIP gives free MR (Measles & Rubella); IAP recommends MMR adding Mumps protection.'},
-      {id: 'tcv-1', name: 'Typhoid Conjugate Vaccine (TCV)', track: 'iap', route: 'Injection', why: 'Single dose recommended from 9–12 months to prevent typhoid fever, common in India.'},
+      {id: 'fipv-3', name: 'fIPV-3 (Fractional Polio Dose 3)', track: 'uip', route: 'Injection', why: 'Included in India’s UIP schedule at 9 months to reinforce injectable polio protection.'},
+      {id: 'vit-a-1', name: 'Vitamin A — 1st Dose (UIP)', track: 'uip', route: 'Oral drops', why: 'Supports healthy vision and immunity (subsequent doses given every 6 months up to 5 years).'},
+      {id: 'tcv-1', name: 'Typhoid Conjugate Vaccine (TCV)', track: 'iap', route: 'Injection', why: 'Recommended under IAP (some pediatricians start from 6–9 months) to prevent typhoid fever, common in India.'},
       {id: 'je-1', name: 'JE-1 (Japanese Encephalitis)', track: 'uip', route: 'Injection', why: 'Free in UIP specifically in JE-endemic districts to protect against mosquito-borne brain infection.'},
     ],
   },
@@ -90,6 +92,8 @@ const SCHEDULE = [
     ageNote: 'First major booster visit',
     vaccines: [
       {id: 'dpt-b1', name: 'DTwP / DTaP + Hib + IPV Booster 1', track: 'uip', route: 'Injection', why: 'Key toddler booster sustaining immunity against Diphtheria, Tetanus, Whooping Cough, Hib, and Polio.'},
+      {id: 'opv-b1', name: 'bOPV Booster (UIP 16–24M)', track: 'uip', route: 'Oral drops', why: 'Booster polio drops included in India’s UIP schedule between 16 and 24 months.'},
+      {id: 'je-2', name: 'JE-2 (Endemic districts)', track: 'uip', route: 'Injection', why: 'Second Japanese Encephalitis dose given free in UIP-designated endemic districts.'},
       {id: 'hepa-2', name: 'Hepatitis A — Dose 2', track: 'iap', route: 'Injection', why: 'Completes long-lasting Hepatitis A protection.'},
     ],
   },
@@ -164,7 +168,7 @@ export function VaccineGuide() {
   return (
     <div className="vaxWrap">
       <div className="vaxDisclaimer" role="note">
-        <strong>Important medical note:</strong> This guide summarizes India’s standard <strong>UIP (Free Government)</strong> and <strong>IAP / ACVIP (Pediatrician / Private)</strong> schedules for reference only. Exact vaccine brands, timing, and state availability (e.g., JE, PCV) must always be confirmed with your child’s pediatrician or U-WIN vaccination card.
+        <strong>Important medical disclaimer (Please cross-verify):</strong> This page is for <strong>general informational reference only</strong> — it is <strong>not medical advice</strong> and not an official hospital or government record. Schedules, vaccine brands, exact ages, and district availability (e.g., JE, PCV) change over time. <strong>Always cross-verify with your licensed pediatrician, your child’s MCP/immunization card, and the <a href="#official-sources">official sources below</a> before making any medical decision.</strong> Hansvi Diaries and VitableTech accept no liability for any scheduling error or omission.
       </div>
 
       <div className="vaxControls">
@@ -239,6 +243,46 @@ export function VaccineGuide() {
           );
         })}
       </div>
+
+      <section id="official-sources" className="vaxSources" aria-labelledby="vax-sources-title">
+        <h2 id="vax-sources-title">Official sources — Cross-verify directly</h2>
+        <p>Please always verify current vaccination guidelines, updates, and catch-up schedules from these official authorities:</p>
+        <ul className="vaxSourceList">
+          <li>
+            <a href="https://uwin.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+              <strong>U-WIN Portal — Government of India (MoHFW) ↗</strong>
+              <span>Official national portal for registering, tracking, and downloading free UIP immunization certificates.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+              <strong>Ministry of Health &amp; Family Welfare (MoHFW) ↗</strong>
+              <span>Official government guidelines for India’s Universal Immunization Programme (UIP) and National Immunization Schedule.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.acvip.org/" target="_blank" rel="noopener noreferrer">
+              <strong>IAP — ACVIP (Advisory Committee on Vaccines &amp; Immunization Practices) ↗</strong>
+              <span>Official immunization timetable and advisories published for Indian pediatricians and parents.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.iapindia.org/" target="_blank" rel="noopener noreferrer">
+              <strong>Indian Academy of Pediatrics (IAP) ↗</strong>
+              <span>National professional body of pediatricians in India issuing child-health and vaccination guidance.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://immunizationdata.who.int/" target="_blank" rel="noopener noreferrer">
+              <strong>World Health Organization (WHO) Immunization Data Portal ↗</strong>
+              <span>Global immunization reference schedules, vaccine position papers, and country profiles.</span>
+            </a>
+          </li>
+        </ul>
+        <p className="vaxLiability">
+          <strong>No liability notice:</strong> Information compiled on this page reflects publicly published UIP and IAP reference schedules as of December 2026. Your baby’s actual schedule may differ based on premature birth, allergies, prior doses, illness, or brand chosen. Do not rely solely on this page — consult a qualified pediatrician for every dose.
+        </p>
+      </section>
 
       <p className="note">Your baby’s date of birth and checkmarks are saved privately in your browser (never uploaded). Many parents in India combine free UIP vaccines with IAP-recommended vaccines like Typhoid (TCV), Hepatitis A, Chickenpox, and yearly Flu shots.</p>
     </div>
