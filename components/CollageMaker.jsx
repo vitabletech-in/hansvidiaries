@@ -10,9 +10,10 @@ const DEFAULT_PHOTOS = [
 ];
 
 const LAYOUTS = [
-  {id: 'strip', label: 'Photo Booth Strip', count: 3},
-  {id: 'polaroid', label: '2×2 Polaroid Grid', count: 4},
-  {id: 'featured', label: 'Hero + 3 Strip', count: 4},
+  {id: 'strip', label: 'Photo Booth Strip', max: 3, hint: '3 photos'},
+  {id: 'polaroid', label: '2×2 Polaroid Grid', max: 4, hint: '4 photos'},
+  {id: 'featured', label: 'Hero + 3 Strip', max: 4, hint: '4 photos'},
+  {id: 'grid', label: 'Multi-Photo Grid', max: 12, hint: '2–12 photos'},
 ];
 
 const BG_THEMES = {
@@ -43,7 +44,6 @@ function drawCover(ctx, img, x, y, w, h, r = 0) {
   const scale = Math.max(w / iw, h / ih);
   const dw = iw * scale;
   const dh = ih * scale;
-  // Slightly favor upper-center so baby's face is framed cleanly
   ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) * 0.35, dw, dh);
   ctx.restore();
 }
@@ -53,12 +53,25 @@ export function CollageMaker() {
   const [themeKey, setThemeKey] = useState('blush');
   const [caption, setCaption] = useState('Little moments, big smiles');
   const [dateLabel, setDateLabel] = useState('December 2026');
-  const [sources, setSources] = useState(DEFAULT_PHOTOS);
-  const [objectUrls, setObjectUrls] = useState([]);
+  const [customItems, setCustomItems] = useState([]); // [{id, url}]
+  const [notice, setNotice] = useState('');
   const [images, setImages] = useState([]);
   const [canShareFiles, setCanShareFiles] = useState(false);
   const canvasRef = useRef(null);
   const fileRef = useRef(null);
+  const urlsRef = useRef([]);
+
+  const activeLayout = LAYOUTS.find((l) => l.id === layout) || LAYOUTS[0];
+  const usingSamples = customItems.length === 0;
+  const displaySources = usingSamples ? DEFAULT_PHOTOS : customItems.map((i) => i.url);
+
+  useEffect(() => {
+    urlsRef.current = customItems.map((i) => i.url);
+  }, [customItems]);
+
+  useEffect(() => () => {
+    urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+  }, []);
 
   useEffect(() => {
     try {
@@ -69,14 +82,10 @@ export function CollageMaker() {
     }
   }, []);
 
-  useEffect(() => () => {
-    objectUrls.forEach((u) => URL.revokeObjectURL(u));
-  }, [objectUrls]);
-
   useEffect(() => {
     let active = true;
     Promise.all(
-      sources.map(
+      displaySources.map(
         (src) =>
           new Promise((resolve) => {
             const img = new window.Image();
@@ -87,10 +96,11 @@ export function CollageMaker() {
           })
       )
     ).then((loaded) => {
-      if (active) setImages(loaded);
+      if (active) setImages(loaded.filter(Boolean));
     });
     return () => { active = false; };
-  }, [sources]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usingSamples, customItems]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -102,9 +112,6 @@ export function CollageMaker() {
     if (layout === 'strip') {
       W = 720;
       H = 1920;
-    } else if (layout === 'featured') {
-      W = 1080;
-      H = 1350;
     }
 
     canvas.width = W;
@@ -114,20 +121,20 @@ export function CollageMaker() {
     ctx.fillStyle = t.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle soft dots
     ctx.save();
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
     for (let i = 0; i < 28; i++) {
-      const px = ((i * 197) % W);
-      const py = ((i * 313) % H);
+      const px = (i * 197) % W;
+      const py = (i * 313) % H;
       ctx.beginPath();
       ctx.arc(px, py, (i % 3) * 4 + 4, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
+    const getImg = (idx) => (images.length ? images[idx % images.length] : null);
+
     if (layout === 'strip') {
-      // Classic vintage 3-photo booth strip
       const stripPad = 48;
       const sx = stripPad;
       const sy = 56;
@@ -151,7 +158,8 @@ export function CollageMaker() {
         const py = sy + photoPad + i * (ph + gap);
         ctx.fillStyle = t.bg;
         ctx.fillRect(px, py, pw, ph);
-        if (images[i]) drawCover(ctx, images[i], px, py, pw, ph, 6);
+        const im = getImg(i);
+        if (im) drawCover(ctx, im, px, py, pw, ph, 6);
       }
 
       ctx.textAlign = 'center';
@@ -166,7 +174,6 @@ export function CollageMaker() {
       ctx.fillText('hansvidiaries.vitabletech.in', W / 2, sy + sh - 60);
       ctx.globalAlpha = 1;
     } else if (layout === 'polaroid') {
-      // Cute tilted 2x2 Polaroid wall
       const coords = [
         {x: 68, y: 84, angle: -0.04},
         {x: 556, y: 92, angle: 0.035},
@@ -187,7 +194,8 @@ export function CollageMaker() {
         ctx.shadowColor = 'transparent';
         ctx.fillStyle = t.bg;
         ctx.fillRect(-cw / 2 + 24, -ch / 2 + 24, cw - 48, ch - 96);
-        if (images[i]) drawCover(ctx, images[i], -cw / 2 + 24, -ch / 2 + 24, cw - 48, ch - 96, 4);
+        const im = getImg(i);
+        if (im) drawCover(ctx, im, -cw / 2 + 24, -ch / 2 + 24, cw - 48, ch - 96, 4);
         ctx.restore();
       });
 
@@ -202,36 +210,34 @@ export function CollageMaker() {
       ctx.font = '700 22px system-ui, -apple-system, sans-serif';
       ctx.fillText('hansvidiaries.vitabletech.in', W / 2, 1288);
       ctx.globalAlpha = 1;
-    } else {
-      // Hero + 3 bottom strip
+    } else if (layout === 'featured') {
       const pad = 54;
-      const frameX = pad;
-      const frameY = pad;
       const frameW = W - pad * 2;
       const frameH = H - pad * 2;
-
       ctx.save();
       ctx.shadowColor = 'rgba(36, 22, 49, 0.14)';
       ctx.shadowBlur = 30;
       ctx.shadowOffsetY = 12;
       ctx.fillStyle = t.frame;
-      ctx.fillRect(frameX, frameY, frameW, frameH);
+      ctx.fillRect(pad, pad, frameW, frameH);
       ctx.restore();
 
       const inner = 30;
       const heroW = frameW - inner * 2;
       const heroH = 680;
-      if (images[0]) drawCover(ctx, images[0], frameX + inner, frameY + inner, heroW, heroH, 16);
+      const hero = getImg(0);
+      if (hero) drawCover(ctx, hero, pad + inner, pad + inner, heroW, heroH, 16);
 
       const smGap = 20;
       const smW = (heroW - smGap * 2) / 3;
       const smH = 300;
-      const smY = frameY + inner + heroH + 22;
+      const smY = pad + inner + heroH + 22;
       for (let i = 0; i < 3; i++) {
-        const smX = frameX + inner + i * (smW + smGap);
+        const smX = pad + inner + i * (smW + smGap);
         ctx.fillStyle = t.bg;
         ctx.fillRect(smX, smY, smW, smH);
-        if (images[i + 1]) drawCover(ctx, images[i + 1], smX, smY, smW, smH, 12);
+        const im = getImg(i + 1);
+        if (im) drawCover(ctx, im, smX, smY, smW, smH, 12);
       }
 
       ctx.textAlign = 'center';
@@ -241,24 +247,102 @@ export function CollageMaker() {
       ctx.fillStyle = t.accent;
       ctx.font = '700 26px system-ui, -apple-system, sans-serif';
       ctx.fillText(`${dateLabel.trim()}  ·  hansvidiaries.vitabletech.in`, W / 2, 1238);
+    } else {
+      // Multi-Photo auto grid (2 to 12 photos!)
+      const count = Math.min(12, Math.max(1, images.length));
+      const pad = 48;
+      const frameW = W - pad * 2;
+      const frameH = H - pad * 2;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(36, 22, 49, 0.14)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = t.frame;
+      ctx.fillRect(pad, pad, frameW, frameH);
+      ctx.restore();
+
+      const inner = 26;
+      const gridW = frameW - inner * 2;
+      const gridH = 1040;
+      const cols = count <= 2 ? 2 : count <= 4 ? 2 : count <= 6 ? 2 : 3;
+      const rows = Math.ceil(count / cols);
+      const gap = 16;
+      const cellW = (gridW - gap * (cols - 1)) / cols;
+      const cellH = (gridH - gap * (rows - 1)) / rows;
+
+      for (let i = 0; i < count; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const cx = pad + inner + col * (cellW + gap);
+        const cy = pad + inner + row * (cellH + gap);
+        const im = images[i];
+        if (im) drawCover(ctx, im, cx, cy, cellW, cellH, 12);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = t.ink;
+      ctx.font = 'italic 700 46px Georgia, "Times New Roman", serif';
+      ctx.fillText(caption.trim() || 'Little moments', W / 2, 1188);
+      ctx.fillStyle = t.accent;
+      ctx.font = '700 25px system-ui, -apple-system, sans-serif';
+      ctx.fillText(`${dateLabel.trim()}  ·  hansvidiaries.vitabletech.in`, W / 2, 1238);
     }
   }, [layout, themeKey, caption, dateLabel, images]);
 
   function onUpload(event) {
-    const files = Array.from(event.target.files || []).slice(0, 4);
-    if (!files.length) return;
-    objectUrls.forEach((u) => URL.revokeObjectURL(u));
-    const newUrls = files.map((file) => URL.createObjectURL(file));
-    // Fill remaining slots by cycling uploaded photos so collage never looks blank
-    const filled = [0, 1, 2, 3].map((i) => newUrls[i % newUrls.length]);
-    setObjectUrls(newUrls);
-    setSources(filled);
+    const picked = Array.from(event.target.files || []);
+    if (fileRef.current) fileRef.current.value = '';
+    if (!picked.length) return;
+
+    const validFiles = picked.filter((f) => f.type.startsWith('image/'));
+    if (!validFiles.length) {
+      setNotice('Please select valid image files (JPG, PNG, or WebP).');
+      return;
+    }
+
+    const remaining = activeLayout.max - customItems.length;
+    if (remaining <= 0) {
+      setNotice(`This layout (${activeLayout.label}) fits a maximum of ${activeLayout.max} photos. Remove a photo or switch to Multi-Photo Grid (up to 12 photos).`);
+      return;
+    }
+
+    const chosen = validFiles.slice(0, remaining).map((file, idx) => ({
+      id: `col-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+      url: URL.createObjectURL(file),
+    }));
+    const next = [...customItems, ...chosen];
+    setCustomItems(next);
+
+    if (validFiles.length > remaining) {
+      setNotice(`You selected ${validFiles.length} photos. ${activeLayout.label} supports max ${activeLayout.max} photos, so only the first ${chosen.length} were added. Switch to Multi-Photo Grid to use up to 12!`);
+    } else {
+      setNotice(`Added ${chosen.length} photo${chosen.length === 1 ? '' : 's'} (${next.length}/${activeLayout.max} for ${activeLayout.label}).`);
+    }
+  }
+
+  function switchLayout(nextId) {
+    const target = LAYOUTS.find((l) => l.id === nextId) || LAYOUTS[0];
+    setLayout(nextId);
+    if (customItems.length > target.max) {
+      setNotice(`Note: ${target.label} displays the first ${target.max} of your ${customItems.length} uploaded photos. Remove extras or use Multi-Photo Grid (up to 12).`);
+    } else {
+      setNotice('');
+    }
+  }
+
+  function removeItem(id) {
+    const target = customItems.find((i) => i.id === id);
+    if (target) URL.revokeObjectURL(target.url);
+    const next = customItems.filter((i) => i.id !== id);
+    setCustomItems(next);
+    setNotice(next.length ? `${next.length}/${activeLayout.max} photos selected.` : '');
   }
 
   function resetSamples() {
-    objectUrls.forEach((u) => URL.revokeObjectURL(u));
-    setObjectUrls([]);
-    setSources(DEFAULT_PHOTOS);
+    customItems.forEach((i) => URL.revokeObjectURL(i.url));
+    setCustomItems([]);
+    setNotice('');
     if (fileRef.current) fileRef.current.value = '';
   }
 
@@ -297,18 +381,43 @@ export function CollageMaker() {
                 type="button"
                 className={`filterPill${layout === l.id ? ' isActive' : ''}`}
                 aria-pressed={layout === l.id}
-                onClick={() => setLayout(l.id)}
+                onClick={() => switchLayout(l.id)}
               >
-                {l.label}
+                {l.label} <span>{l.hint}</span>
               </button>
             ))}
           </div>
         </div>
 
         <label className="toolFileLabel">
-          <span>Select 2–4 baby photos <small>stays strictly on your device</small></span>
+          <span>
+            Add baby photos ({customItems.length}/{activeLayout.max} max for {activeLayout.label}){' '}
+            <small>stays strictly on your device</small>
+          </span>
           <input ref={fileRef} type="file" accept="image/*" multiple onChange={onUpload} />
         </label>
+
+        {notice && (
+          <p className="familyNotice" role="status" aria-live="polite">{notice}</p>
+        )}
+
+        {customItems.length > 0 && (
+          <div className="familyThumbs" aria-label="Selected collage photos">
+            {customItems.map((item, idx) => (
+              <div key={item.id} className="familyThumb">
+                <img src={item.url} alt={`Collage photo ${idx + 1}`} />
+                <button
+                  type="button"
+                  className="familyThumbRemove"
+                  aria-label={`Remove photo ${idx + 1}`}
+                  onClick={() => removeItem(item.id)}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="toolFieldGrid">
           <label>
@@ -344,11 +453,13 @@ export function CollageMaker() {
           {canShareFiles && (
             <button type="button" className="btn secondary" onClick={sharePng}>Share collage</button>
           )}
-          {objectUrls.length > 0 && (
-            <button type="button" className="btn secondary" onClick={resetSamples}>Use sample photos</button>
+          {customItems.length > 0 && (
+            <button type="button" className="btn secondary" onClick={resetSamples}>Clear &amp; use samples</button>
           )}
         </div>
-        <p className="note toolNoteLeft">Tip: Select up to 4 photos at once on your phone. Everything renders locally in your browser — nothing is ever uploaded.</p>
+        <p className="note toolNoteLeft">
+          Limits per layout: <strong>Photo Booth Strip</strong> (3 photos), <strong>2×2 Polaroid / Hero + 3</strong> (4 photos), <strong>Multi-Photo Grid</strong> (up to 12 photos). Everything stays strictly on your device.
+        </p>
       </div>
 
       <div className="milestonePreviewWrap">

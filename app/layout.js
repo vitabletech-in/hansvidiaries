@@ -1,6 +1,7 @@
 import './globals.css';
 import {Nav, SiteMotion} from '../components/Client';
 import {PwaManager} from '../components/PwaManager';
+import {TOOL_CATEGORIES} from '../data/tools';
 
 const siteUrl = 'https://hansvidiaries.vitabletech.in';
 
@@ -68,30 +69,38 @@ export default function RootLayout({children}) {
         <PwaManager />
         <SiteMotion>{children}</SiteMotion>
         <footer>
-          <div className="footerInner">
-            <div>
+          <div className="footerDirectory">
+            <div className="footerBrand">
               <a className="footerLogo" href="/">Hansvi Diaries</a>
-              <p>A parent-managed little corner for Hansvi’s photographs, stories and videos.</p>
+              <p>A parent-managed baby diary, model portfolio, and 16 free offline-friendly tools for parents and kids in India.</p>
+              <div className="footerSocial">
+                <a href="/model/">Model portfolio</a>
+                <a href="/tools/">All tools hub</a>
+                <a href="https://www.instagram.com/hansvidiaries/">Instagram ↗</a>
+                <a href="https://www.youtube.com/@hansvidiaries">YouTube ↗</a>
+              </div>
             </div>
-            <nav aria-label="Footer navigation">
-              <a href="/model/">Model portfolio</a>
-              <a href="/tools/">All parent tools</a>
-              <a href="/vaccines/">Vaccine guide</a>
-              <a href="/flashcards/">Flashcards</a>
-              <a href="/collage/">Collage maker</a>
-              <a href="/studio/">Photo studio</a>
-              <a href="/privacy/">Privacy policy</a>
-              <a href="/terms/">Terms &amp; copyright</a>
-            </nav>
-            <div className="footerMeta">
-              <p>Brand enquiries via Instagram DM</p>
-              <p>Built by <a href="https://vitabletech.in/">VitableTech</a></p>
+
+            <div className="footerCols">
+              {TOOL_CATEGORIES.map((cat) => (
+                <nav key={cat.id} aria-label={cat.title}>
+                  <p className="footerColTitle">{cat.shortTitle}</p>
+                  <ul>
+                    {cat.items.map((tool) => (
+                      <li key={tool.href}>
+                        <a href={tool.href}>{tool.short}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
             </div>
           </div>
+
           <div className="footerLegal">
             <p>
               © 2026 <a href="https://vitabletech.in/">VitableTech</a> · Hansvi Diaries. All rights reserved. Public visibility does not permit downloading, reposting, or reusing any image or asset without written permission.{' '}
-              <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms &amp; Copyright</a>
+              <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Copyright</a>
             </p>
           </div>
         </footer>

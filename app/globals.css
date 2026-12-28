@@ -3295,23 +3295,100 @@ body > footer {
 }
 
 .flashCard {
-  aspect-ratio: 4 / 5;
-  padding: 26px 20px;
+  padding: 20px 18px 16px;
   border: 3px dashed rgba(36, 22, 49, 0.16);
   border-radius: 30px;
   display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 12px;
+  gap: 10px;
+  align-content: space-between;
   text-align: center;
   color: var(--ink);
-  cursor: pointer;
   box-shadow: var(--shadow);
   transition: transform 180ms var(--ease);
 }
 
 .flashCard:hover {
   transform: translateY(-4px);
+}
+
+.flashCardMain {
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.flashPhotoWrap {
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+  border: 5px solid #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  display: block;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(36, 22, 49, 0.14);
+}
+
+.flashPhotoWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.flashCardTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.flashUploadBtn,
+.flashRemoveBtn {
+  padding: 5px 11px;
+  border: 1px solid rgba(36, 22, 49, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.flashUploadBtn:hover,
+.flashRemoveBtn:hover {
+  border-color: var(--card-accent, var(--accent));
+  color: var(--card-accent, var(--accent));
+}
+
+.flashLabelInput {
+  width: 100%;
+  margin-top: 2px;
+  padding: 5px 10px;
+  border: 1px solid rgba(36, 22, 49, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  font-size: 12px;
+  text-align: center;
+}
+
+.flashTip {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #f0dbe6;
+  border-radius: 16px;
+  background: #fff7fa;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
 .flashEmoji {
@@ -3721,6 +3798,1831 @@ body > footer {
   }
 }
 
+/* Categorized Tools Hub */
+.hubCategories {
+  margin-top: 42px;
+  display: grid;
+  gap: 44px;
+}
+
+.hubCategory {
+  display: grid;
+  gap: 18px;
+}
+
+.hubCatHeader h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.2vw, 34px);
+}
+
+.hubCatHeader p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.hubCategory .parentToolsHubGrid {
+  margin-top: 0;
+}
+
+.parentToolsHubGrid.isSingle {
+  grid-template-columns: minmax(0, 560px);
+}
+
+.parentToolsHubGrid .parentToolCard h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* Vaccine Reminders & History */
+.vaxInputsRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vaxInputsRow input[type='text'],
+.vaxInputsRow input[type='date'] {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.vaxFilterBarRow,
+.vaxDownloadBar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.vaxDownloadBar {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.vaxDownloadBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vaxRemindersCard {
+  padding: 22px 24px;
+  border: 1.5px solid #f2cfe0;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #fff9fc, #f5efff);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 14px;
+}
+
+.vaxRemindersCard h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.vaxReminderGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vaxReminderItem {
+  padding: 16px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  display: grid;
+  gap: 10px;
+  align-content: space-between;
+}
+
+.vaxReminderItem.isOverdue {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.vaxReminderStatus {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fdf2f8;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.vaxReminderItem.isOverdue .vaxReminderStatus {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vaxReminderItem strong {
+  display: block;
+  font-size: 15px;
+}
+
+.vaxReminderItem p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.vaxInlineMeta,
+.vaxHistoryInputs {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vaxInlineMeta input,
+.vaxHistoryInputs input {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.vaxInlineMeta input[type='text'] {
+  flex: 1 1 200px;
+}
+
+.vaxHistoryRow {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  gap: 8px;
+  background: #f0fdf4;
+}
+
+.vaxHistoryMeta {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.vaxHistoryInputs label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Baby Activities by Age */
+.actWrap {
+  max-width: 960px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 22px;
+}
+
+.actTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.actTab.isActive {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(202, 18, 99, 0.16);
+}
+
+.actBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.actBar p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.actGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.actCard {
+  padding: 24px;
+  border: 2px solid #fff;
+  border-radius: 26px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.actCard.isSpotlight {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.actCard.isTried {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.actCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.actCard h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.actCard p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.actCard button {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+/* Kids Worksheet Generator */
+.wsWrap {
+  max-width: 900px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 24px;
+}
+
+.wsSheet {
+  padding: 34px 36px;
+  border: 2px solid var(--line-strong);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.wsHeader {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wsHeader h2 {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.wsMeta {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.wsTraceList {
+  display: grid;
+  gap: 16px;
+}
+
+.wsTraceRow {
+  padding: 10px 14px;
+  border-bottom: 1.5px dashed #d8c8de;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wsTraceSolid {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.wsTraceDotted {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #a792b2;
+  letter-spacing: 0.04em;
+}
+
+.wsDots {
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.wsMathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wsMathBox {
+  padding: 18px 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+}
+
+.wsQNum {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.wsAnswerBox {
+  margin-left: auto;
+  width: 68px;
+  height: 52px;
+  border: 2px dashed var(--ink-muted);
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.wsCountList {
+  display: grid;
+  gap: 14px;
+}
+
+.wsCountRow {
+  padding: 14px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wsCountEmojis {
+  font-size: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wsFooter {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Kids Quiz Generator */
+.quizWrap {
+  max-width: 760px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 20px;
+}
+
+.quizTopics {
+  justify-content: center;
+}
+
+.quizCard {
+  padding: 32px;
+  border: 2px solid #fff;
+  border-radius: 32px;
+  display: grid;
+  gap: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.quizTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quizCard h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.6vw, 34px);
+  line-height: 1.25;
+}
+
+.quizOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.quizOption {
+  min-height: 58px;
+  padding: 14px 18px;
+  border: 2px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 140ms var(--ease), border-color 140ms var(--ease), background 140ms var(--ease);
+}
+
+.quizOption:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.quizOption.isCorrect {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.quizOption.isWrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.quizFeedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fdf2f8;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.quizDone {
+  text-align: center;
+  justify-items: center;
+}
+
+.quizBigEmoji {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.quizStars {
+  font-size: 32px;
+}
+
+/* Kids Reward Chart */
+.rewardWrap {
+  max-width: 960px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 22px;
+}
+
+.rewardFormRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rewardAddForm {
+  flex: 1 1 280px;
+  display: flex;
+  gap: 8px;
+}
+
+.rewardBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.rewardBoard {
+  padding: 28px;
+  border: 2px solid #fff;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 18px;
+}
+
+.rewardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rewardHeader h2 {
+  margin: 4px 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 34px);
+}
+
+.rewardHeader p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+
+.rewardScoreBox {
+  padding: 12px 18px;
+  border-radius: 20px;
+  display: grid;
+  text-align: center;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #92400e;
+}
+
+.rewardBigNum {
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.rewardProgress {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+
+.rewardProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f472b6, #ca1263);
+  transition: width 260ms var(--ease);
+}
+
+.rewardTableWrap {
+  overflow-x: auto;
+}
+
+.rewardTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+.rewardTable th,
+.rewardTable td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.rewardTable th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.rewardTable th:first-child,
+.rewardHabitCell {
+  text-align: left;
+  font-weight: 700;
+  font-size: 14.5px;
+  min-width: 180px;
+}
+
+.starCell {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--line-strong);
+  cursor: pointer;
+  transition: transform 140ms var(--ease), background 140ms var(--ease);
+}
+
+.starCell.isEarned {
+  background: #fef9c3;
+  border-color: #facc15;
+  transform: scale(1.06);
+}
+
+/* Digital & Printable Coloring Book */
+.colorWrap {
+  max-width: 820px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 18px;
+}
+
+.colorToolbar {
+  padding: 18px 20px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  display: grid;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.crayonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.crayonDot {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(36, 22, 49, 0.16);
+  cursor: pointer;
+  transition: transform 140ms var(--ease);
+}
+
+.crayonDot.isActive {
+  outline: 3px solid var(--ink);
+  transform: scale(1.16);
+}
+
+.colorToolsRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.colorStage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  aspect-ratio: 720 / 640;
+  border: 2px solid var(--line-strong);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+  touch-action: none;
+}
+
+.colorCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.paintLayer {
+  cursor: crosshair;
+}
+
+.lineLayer {
+  pointer-events: none;
+}
+
+/* Baby Name Explorer & Name Art */
+.namesWrap {
+  margin-top: 34px;
+  display: grid;
+  gap: 26px;
+}
+
+.namesTopGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.8fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.namesFilterPanel {
+  padding: 20px 22px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  display: grid;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.namesSearch {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.namesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nameCard {
+  padding: 20px;
+  border: 1.5px solid #fff;
+  border-radius: 24px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(77, 23, 64, 0.08);
+}
+
+.nameCard.isFav {
+  border-color: var(--accent);
+  background: #fff7fb;
+}
+
+.nameCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nameCardTop strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.inlineHeart {
+  position: static;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.nameCard p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 850px) {
+  .vaxInputsRow,
+  .vaxReminderGrid,
+  .actTabs,
+  .actGrid,
+  .namesTopGrid,
+  .namesGrid,
+  .wsMathGrid,
+  .quizOptions {
+    grid-template-columns: 1fr;
+  }
+
+  .actTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .namesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wsSheet,
+  .rewardBoard,
+  .quizCard {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .namesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop Mega Menu */
+.megaWrap {
+  position: relative;
+}
+
+.megaTrigger {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+
+.megaTrigger:hover,
+.megaTrigger.isOpen {
+  color: var(--accent);
+}
+
+.chevronIcon {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+  transition: transform 180ms var(--ease);
+}
+
+.megaTrigger.isOpen .chevronIcon {
+  transform: rotate(180deg);
+}
+
+.megaPanel {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 80;
+  width: min(calc(100% - 36px), 980px);
+  padding: 24px 26px 18px;
+  border: 1px solid #fff;
+  border-radius: 28px;
+  background: rgba(255, 252, 254, 0.98);
+  box-shadow: 0 28px 70px rgba(36, 22, 49, 0.18);
+  transform: translateX(-50%);
+  animation: megaDrop 180ms var(--ease);
+}
+
+@supports (backdrop-filter: blur(18px)) {
+  .megaPanel {
+    background: rgba(255, 251, 254, 0.94);
+    backdrop-filter: blur(18px);
+  }
+}
+
+@keyframes megaDrop {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.megaGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1fr 1.25fr;
+  gap: 18px 20px;
+}
+
+.megaColTitle {
+  margin: 0 0 10px;
+  padding-left: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.megaCol ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.megaCol a {
+  padding: 7px 8px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 140ms var(--ease), transform 140ms var(--ease);
+}
+
+.megaCol a:hover {
+  background: #fdf2f8;
+  transform: translateX(2px);
+}
+
+.megaItemIcon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.megaItemText {
+  min-width: 0;
+  display: grid;
+  line-height: 1.2;
+}
+
+.megaItemText strong {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.megaItemText small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.megaFooter {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.megaFooter a {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Native Mobile Tools Bottom Sheet Drawer */
+.mobileTabBtn {
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.mobileTabBtn[aria-current] {
+  color: var(--accent);
+}
+
+.mobileTabBtn[aria-current] .mobileTabIcon {
+  background: #fce7f3;
+  color: var(--accent);
+}
+
+.mobileTabBtn:active .mobileTabIcon {
+  transform: scale(0.9);
+}
+
+.appSheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(36, 22, 49, 0.42);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 180ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.appSheet {
+  width: 100%;
+  max-height: 82dvh;
+  padding: 10px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+  background: #fffaf7;
+  box-shadow: 0 -16px 48px rgba(36, 22, 49, 0.24);
+  animation: sheetUp 240ms var(--ease);
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.appSheetHandle {
+  width: 42px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #d8c8de;
+}
+
+.appSheetHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.appSheetHeader .eyebrow {
+  margin: 0 0 2px;
+}
+
+.appSheetHeader h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.appSheetBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 20px;
+  padding-bottom: 12px;
+}
+
+.appSheetGroup h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.appIconGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+
+.appTile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.appTile:active .appTileIcon {
+  transform: scale(0.92);
+}
+
+.appTileIcon {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  box-shadow: 0 8px 20px rgba(77, 23, 64, 0.12);
+  transition: transform 140ms var(--ease);
+}
+
+.appTileLabel {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.appSheetAllBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* SEO Categorized Footer Directory */
+.footerDirectory {
+  width: min(86%, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 2.1fr);
+  gap: 40px 56px;
+}
+
+.footerBrand p {
+  margin: 12px 0 16px;
+  max-width: 320px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.footerSocial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.footerColTitle {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footerCols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.footerCols a {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: color 140ms var(--ease);
+}
+
+.footerCols a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .footerDirectory {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footerCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================================
+   SITE-WIDE NATIVE MOBILE APP POLISH (ALL PAGES)
+   ===================================================================== */
+@media (max-width: 850px) {
+  /* Edge-to-edge native breathing room (14px gutters instead of 7% each side) */
+  .sectionInner {
+    width: calc(100% - 28px);
+  }
+
+  /* Compact native header spacing on every subpage */
+  .toolHeroSection,
+  .legalSection {
+    padding-top: 92px;
+    padding-bottom: 40px;
+  }
+
+  .toolHeroSection h1,
+  .legalInner h1 {
+    font-size: clamp(34px, 9.5vw, 48px);
+    line-height: 1.03;
+  }
+
+  .toolHeroSection .lead,
+  .legalInner .lead {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form field focus (requires >= 16px) */
+  input[type='text'],
+  input[type='date'],
+  input[type='search'],
+  input:not([type='file']):not([type='range']):not([type='checkbox']),
+  select,
+  .controls input,
+  .controls select,
+  .toolPanel input,
+  .toolPanel select,
+  .vaxInputsRow input,
+  .vaxDobLabel input,
+  .namesSearch,
+  .flashLabelInput {
+    font-size: 16px;
+  }
+
+  /* Comfortable 44px minimum native touch targets */
+  .filterPill,
+  .themeSwatch,
+  .langToggle button,
+  .pageDotBtn,
+  .compactBtn,
+  .btn.compactBtn {
+    min-height: 42px;
+  }
+
+  /* Smooth native horizontal scroll chip bars (no cluttered multi-line wrapping) */
+  .filterBar,
+  .quizTopics,
+  .flashToolbar > .swatchRow,
+  .colorWrap > .swatchRow {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 6px;
+    justify-content: flex-start;
+  }
+
+  .filterBar::-webkit-scrollbar,
+  .quizTopics::-webkit-scrollbar,
+  .flashToolbar > .swatchRow::-webkit-scrollbar,
+  .colorWrap > .swatchRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filterBar .filterPill,
+  .quizTopics .filterPill,
+  .flashToolbar > .swatchRow .filterPill,
+  .colorWrap > .swatchRow .filterPill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* /names/: Show live Name Art poster ABOVE inputs on mobile (just like Milestones/Invites) */
+  .namesTopGrid .milestonePreviewWrap {
+    order: -1;
+    padding: 14px;
+  }
+
+  .namesTopGrid .milestoneCanvas.isSquare {
+    width: min(100%, 260px);
+  }
+
+  /* /model/: Crisp 2x2 quick-facts tiles on mobile */
+  .compStripInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .compStripInner > div {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  /* /vaccines/: Full-width friendly mobile controls */
+  .vaxControls {
+    padding: 18px 16px;
+  }
+
+  .vaxDownloadBar {
+    align-items: stretch;
+  }
+
+  .vaxDownloadBtns {
+    width: 100%;
+  }
+
+  .vaxDownloadBtns .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .vaxReminderItem .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vaxInlineMeta input,
+  .vaxHistoryInputs input {
+    width: 100%;
+  }
+
+  /* /worksheets/: Clean non-crowded tracing & math sizing on phones */
+  .wsTraceRow {
+    gap: 8px;
+    padding: 8px 6px;
+  }
+
+  .wsTraceSolid,
+  .wsTraceDotted {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+
+  .wsMathBox {
+    padding: 14px;
+    font-size: 20px;
+  }
+
+  .wsCountEmojis {
+    font-size: 24px;
+  }
+
+  /* /rewards/: Sticky habit column when scrolling Mon–Sun horizontally! */
+  .rewardHabitCell,
+  .rewardTable th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+    min-width: 132px;
+    box-shadow: 4px 0 10px -6px rgba(36, 22, 49, 0.16);
+  }
+
+  .rewardAddForm {
+    width: 100%;
+  }
+
+  .rewardAddForm input {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .rewardBtns {
+    width: 100%;
+  }
+
+  .rewardBtns .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* /coloring/: Comfy scrollable crayon bar + clean button grid */
+  .crayonRow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 6px;
+  }
+
+  .crayonRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .crayonDot {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .colorToolsRight .btn {
+    flex: 1 1 110px;
+    justify-content: center;
+  }
+
+  /* /quiz/: Full-width clean feedback & tall tap targets */
+  .quizOption {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  .quizFeedback {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .quizFeedback .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* /rattle/: Big comfy rainbow thumb pads */
+  .xyloBoard {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  /* /game/: Clean mobile control alignment */
+  .gameRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .familyUploadRow .btn {
+    flex: 1 1 150px;
+    justify-content: center;
+  }
+
+  /* /tools/: Compact 2-col native app cards on tablet/phone */
+  .parentToolsHubGrid {
+    gap: 12px;
+  }
+
+  .parentToolsHubGrid .parentToolCard {
+    padding: 18px 16px;
+  }
+
+  .parentToolEmoji {
+    font-size: 32px;
+  }
+
+  /* /storybook on home: Comfortable full-width action buttons */
+  .storybookActions .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  /* /privacy/ & /terms/ */
+  .copyrightCallout {
+    padding: 18px;
+  }
+
+  .legalCard {
+    padding: 20px 16px;
+  }
+
+  /* Prevent horizontal jitter across all routes */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Smooth native tap feedback everywhere */
+  .parentToolCard:active,
+  .nameCard:active,
+  .actCard:active,
+  .flashCard:active,
+  .memoryCard:active,
+  .quizOption:active,
+  .starCell:active,
+  .crayonDot:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (max-width: 520px) {
+  /* Sleek 2-column native card grid on Tools Hub for quick scanning */
+  .parentToolsHubGrid:not(.isSingle) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .parentToolsHubGrid:not(.isSingle) .parentToolCard {
+    padding: 15px 13px;
+    border-radius: 22px;
+    gap: 6px;
+  }
+
+  .parentToolsHubGrid:not(.isSingle) .parentToolCard h3 {
+    font-size: 16px;
+  }
+
+  .parentToolsHubGrid:not(.isSingle) .parentToolCard p {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .parentToolsHubGrid:not(.isSingle) .parentToolBadge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .parentToolsHubGrid:not(.isSingle) .textLink {
+    font-size: 12.5px;
+  }
+
+  .compStripInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .compStripInner strong {
+    font-size: 13.5px;
+  }
+
+  .flashCard {
+    padding: 14px 10px 12px;
+    border-radius: 24px;
+  }
+
+  .flashCard strong {
+    font-size: 20px;
+  }
+
+  .flashUploadBtn,
+  .flashRemoveBtn {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footerCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+}
+
+/* Kid-Safe Fullscreen Baby Piano */
+.pianoWrap {
+  max-width: 960px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 24px;
+}
+
+.pianoSetupTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 26px;
+}
+
+.pianoVol {
+  max-width: 320px;
+}
+
+.pianoStartBtn {
+  width: 100%;
+  min-height: 56px;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.pianoSafeGuide {
+  padding: 16px 18px;
+  border: 1px solid #f0dbe6;
+  border-radius: 18px;
+  background: #fff7fa;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.pianoSafeGuide strong {
+  color: var(--ink);
+}
+
+.pianoSafeGuide ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.pianoSafeGuide code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-size: 0.9em;
+}
+
+.pianoPreviewShell {
+  padding: 20px;
+  border: 2px solid #fff;
+  border-radius: 32px;
+  display: grid;
+  gap: 16px;
+  background: linear-gradient(155deg, #fffdf8, #f4efff);
+  box-shadow: var(--shadow);
+}
+
+.pianoBurstZone {
+  position: relative;
+  min-height: 140px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #fff 0%, #fceef6 65%, #ede9fe 100%);
+}
+
+.pianoBigLetter {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.25;
+  user-select: none;
+}
+
+.pianoBurstBubble {
+  position: absolute;
+  font-size: 28px;
+  font-weight: 800;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: burstPop 1s var(--ease) forwards;
+  white-space: nowrap;
+}
+
+.pianoBurstBubble.isLarge {
+  font-size: clamp(34px, 6vw, 56px);
+}
+
+@keyframes burstPop {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+  20% { opacity: 1; transform: translate(-50%, -55%) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(0.9); }
+}
+
+.pianoKeysRow {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pianoKey {
+  min-height: 150px;
+  padding: 14px 4px;
+  border: 2.5px solid var(--key-color);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--key-bg);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 10px 0 rgba(36, 22, 49, 0.08), 0 14px 24px rgba(36, 22, 49, 0.08);
+  transition: transform 90ms var(--ease), box-shadow 90ms var(--ease);
+}
+
+.pianoKey.isHit,
+.pianoKey:active {
+  transform: translateY(6px);
+  box-shadow: 0 3px 0 rgba(36, 22, 49, 0.08);
+}
+
+.pianoKeyEmoji {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.pianoKey strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.pianoKey small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Fullscreen Kid-Safe Overlay */
+.pianoSafeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  background: radial-gradient(circle at 50% 35%, #fffdf8 0%, #fceef6 55%, #e8e5ff 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.pianoSafeOverlay[hidden] {
+  display: none;
+}
+
+.pianoSafeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pianoSafeBadge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.pianoExitHold {
+  position: relative;
+  min-width: 146px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pianoExitHold > span:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.pianoExitFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #f9a8d4;
+  transition: width 40ms linear;
+}
+
+.pianoSafeCanvas {
+  position: relative;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.pianoSafeCenterLetter {
+  font-family: var(--serif);
+  font-size: clamp(96px, 24vw, 220px);
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.pianoKeysRow.isFullscreen {
+  gap: 10px;
+}
+
+.pianoKey.isBig {
+  min-height: clamp(130px, 30dvh, 260px);
+  border-radius: 26px;
+}
+
+@media (max-width: 720px) {
+  .pianoKeysRow,
+  .pianoKeysRow.isFullscreen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pianoKey {
+    min-height: 82px;
+    padding: 10px 6px;
+  }
+
+  .pianoKey.isBig {
+    min-height: clamp(86px, 14dvh, 130px);
+  }
+
+  .pianoSafeBadge {
+    font-size: 11.5px;
+    padding: 6px 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3751,10 +5653,39 @@ body > footer {
   }
 
   body > :not(main),
-  main:not(.modelPage):not(:has(.flashPrintRoot)):not(:has(.vaxPrintRoot)) > :not(#storybook),
+  main:not(.modelPage):not(:has(.flashPrintRoot)):not(:has(.vaxPrintRoot)):not(:has(.wsPrintRoot)):not(:has(.rewardPrintRoot)):not(:has(.colorPrintRoot)) > :not(#storybook),
   #storybook .sectionInner > :not(.storyBox),
   .storyBox > :not(.printBook) {
     display: none !important;
+  }
+
+  .wsPrintRoot,
+  .rewardPrintRoot,
+  .colorPrintRoot {
+    padding: 0;
+    border: 0;
+    background: white;
+  }
+
+  .wsPrintRoot .sectionInner,
+  .rewardPrintRoot .sectionInner,
+  .colorPrintRoot .sectionInner {
+    width: 100%;
+    max-width: none;
+  }
+
+  .wsHidePrint,
+  .rewardHidePrint,
+  .colorHidePrint,
+  .colorWrap .paintLayer {
+    display: none !important;
+  }
+
+  .wsSheet,
+  .rewardBoard,
+  .colorStage {
+    box-shadow: none;
+    border-color: #d9cbd9;
   }
 
   .flashPrintRoot {

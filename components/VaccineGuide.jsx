@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from 'react';
 
-const STORAGE_KEY = 'hansvi-vaccine-tracker';
+const STORAGE_KEY = 'hansvi-vaccine-tracker-v2';
 
 const SCHEDULE = [
   {
@@ -23,7 +23,7 @@ const SCHEDULE = [
       {id: 'penta-1', name: 'Pentavalent-1 (DTwP / DTaP + Hep B + Hib)', track: 'uip', route: 'Injection', why: 'Guards against 5 serious illnesses: Diphtheria, Tetanus, Whooping Cough (Pertussis), Hepatitis B, and Hib meningitis/pneumonia.'},
       {id: 'ipv-1', name: 'IPV-1 (Inactivated Polio)', track: 'uip', route: 'Injection', why: 'Strong blood-level immunity against all types of polio.'},
       {id: 'rvv-1', name: 'Rotavirus-1 (RVV)', track: 'uip', route: 'Oral drops', why: 'Prevents severe rotavirus diarrhea and dangerous dehydration in infants.'},
-      {id: 'pcv-1', name: 'PCV-1 (Pneumococcal)', track: 'uip', route: 'Injection', why: 'Protects against pneumococcal pneumonia, blood infections, and meningitis (free in UIP across select states / recommended nationwide by IAP).'},
+      {id: 'pcv-1', name: 'PCV-1 (Pneumococcal)', track: 'uip', route: 'Injection', why: 'Protects against pneumococcal pneumonia, blood infections, and meningitis (free in UIP in select states / IAP nationwide).'},
     ],
   },
   {
@@ -116,54 +116,161 @@ const SCHEDULE = [
   },
 ];
 
-function addDays(isoDate, days) {
+function computeDueDate(isoDate, offsetDays) {
+  if (!isoDate) return null;
   const d = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return '';
-  d.setDate(d.getDate() + days);
+  if (Number.isNaN(d.getTime())) return null;
+  d.setDate(d.getDate() + offsetDays);
+  return d;
+}
+
+function fmtDate(d) {
+  if (!d) return '';
   return d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
 }
 
+function toIcsDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}${m}${day}`;
+}
+
 export function VaccineGuide() {
+  const [babyName, setBabyName] = useState('');
   const [dob, setDob] = useState('');
   const [trackFilter, setTrackFilter] = useState('all'); // 'all' | 'uip' | 'iap'
-  const [doneMap, setDoneMap] = useState({});
+  const [view, setView] = useState('schedule'); // 'schedule' | 'history'
+  const [records, setRecords] = useState({}); // {id: {done: bool, dateGiven: '', note: ''}}
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('hansvi-vaccine-tracker');
       if (raw) {
         const parsed = JSON.parse(raw);
+        if (parsed.babyName) setBabyName(parsed.babyName);
         if (parsed.dob) setDob(parsed.dob);
-        if (parsed.doneMap) setDoneMap(parsed.doneMap);
+        if (parsed.records) setRecords(parsed.records);
+        else if (parsed.doneMap) {
+          const migrated = {};
+          Object.entries(parsed.doneMap).forEach(([k, v]) => {
+            if (v) migrated[k] = {done: true, dateGiven: '', note: ''};
+          });
+          setRecords(migrated);
+        }
       }
     } catch {
       // ignore
     }
   }, []);
 
-  function persist(nextDob, nextDone) {
+  function persist(nextName, nextDob, nextRecords) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({dob: nextDob, doneMap: nextDone}));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({babyName: nextName, dob: nextDob, records: nextRecords}));
     } catch {
       // ignore
     }
   }
 
-  function updateDob(val) {
-    setDob(val);
-    persist(val, doneMap);
-  }
-
   function toggleDone(id) {
-    setDoneMap((prev) => {
-      const next = {...prev, [id]: !prev[id]};
-      persist(dob, next);
+    const today = new Date().toISOString().slice(0, 10);
+    setRecords((prev) => {
+      const existing = prev[id] || {done: false, dateGiven: '', note: ''};
+      const nextDone = !existing.done;
+      const next = {
+        ...prev,
+        [id]: {
+          ...existing,
+          done: nextDone,
+          dateGiven: nextDone ? existing.dateGiven || today : existing.dateGiven,
+        },
+      };
+      persist(babyName, dob, next);
       return next;
     });
   }
 
-  const allVaccines = SCHEDULE.flatMap((s) => s.vaccines);
-  const completedCount = allVaccines.filter((v) => doneMap[v.id]).length;
+  function updateRecordField(id, field, value) {
+    setRecords((prev) => {
+      const existing = prev[id] || {done: true, dateGiven: '', note: ''};
+      const next = {...prev, [id]: {...existing, [field]: value}};
+      persist(babyName, dob, next);
+      return next;
+    });
+  }
+
+  const allVaccines = SCHEDULE.flatMap((g) => g.vaccines.map((v) => ({...v, stage: g.stage, offsetDays: g.offsetDays})));
+  const completedList = allVaccines.filter((v) => records[v.id]?.done);
+
+  const todayMs = new Date().setHours(0, 0, 0, 0);
+  const upcomingStages = dob
+    ? SCHEDULE.map((group) => {
+        const pending = group.vaccines.filter((v) => !records[v.id]?.done && (trackFilter === 'all' || v.track === trackFilter));
+        const dueDate = computeDueDate(dob, group.offsetDays);
+        const daysAway = dueDate ? Math.round((dueDate.getTime() - todayMs) / 86400000) : null;
+        return {...group, pending, dueDate, daysAway};
+      })
+        .filter((g) => g.pending.length > 0 && g.dueDate)
+        .slice(0, 2)
+    : [];
+
+  function downloadCalendarReminder(group) {
+    if (!group.dueDate) return;
+    const start = toIcsDate(group.dueDate);
+    const nextDay = new Date(group.dueDate);
+    nextDay.setDate(nextDay.getDate() + 1);
+    const end = toIcsDate(nextDay);
+    const who = babyName.trim() || 'Baby';
+    const names = group.pending.map((v) => v.name).join(', ');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Hansvi Diaries//Vaccine Reminder//EN',
+      'BEGIN:VEVENT',
+      `UID:${group.offsetDays}-${start}@hansvidiaries.vitabletech.in`,
+      `DTSTART;VALUE=DATE:${start}`,
+      `DTEND;VALUE=DATE:${end}`,
+      `SUMMARY:${who} Vaccination Reminder (${group.stage})`,
+      `DESCRIPTION:Reference reminder: ${names}. Always confirm exact timing and brands with your pediatrician.`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+
+    const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = `${who.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${group.stage.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-vaccine.ics`;
+    link.href = url;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadCsvRecord() {
+    const header = ['Stage', 'Vaccine', 'Program', 'Route', 'Status', 'Expected Due Date', 'Date Given', 'Notes / Doctor / Batch'];
+    const rows = allVaccines.map((v) => {
+      const rec = records[v.id] || {};
+      const due = fmtDate(computeDueDate(dob, v.offsetDays));
+      return [
+        v.stage,
+        v.name,
+        v.track === 'uip' ? 'UIP (Free Govt)' : 'IAP (Private)',
+        v.route,
+        rec.done ? 'Completed' : 'Pending',
+        due,
+        rec.dateGiven || '',
+        rec.note || '',
+      ].map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',');
+    });
+    const csv = [header.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const who = (babyName.trim() || 'baby').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    link.download = `${who}-vaccination-record.csv`;
+    link.href = url;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   return (
     <div className="vaxWrap">
@@ -172,77 +279,158 @@ export function VaccineGuide() {
       </div>
 
       <div className="vaxControls">
-        <label className="vaxDobLabel">
-          <span>Baby&apos;s date of birth <small>auto-calculates expected dates · saved locally</small></span>
-          <input type="date" value={dob} onChange={(e) => updateDob(e.target.value)} />
-        </label>
+        <div className="vaxInputsRow">
+          <label className="vaxDobLabel">
+            <span>Baby&apos;s name <small>optional, for record</small></span>
+            <input type="text" maxLength={24} placeholder="Hansvi" value={babyName} onChange={(e) => { setBabyName(e.target.value); persist(e.target.value, dob, records); }} />
+          </label>
+          <label className="vaxDobLabel">
+            <span>Date of birth <small>unlocks reminders</small></span>
+            <input type="date" value={dob} onChange={(e) => { setDob(e.target.value); persist(babyName, e.target.value, records); }} />
+          </label>
+        </div>
 
-        <div className="vaxFilterRight">
+        <div className="vaxFilterBarRow">
           <div className="swatchRow" role="group" aria-label="Filter vaccine program">
-            <button type="button" className={`filterPill${trackFilter === 'all' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'all'} onClick={() => setTrackFilter('all')}>
-              All
-            </button>
-            <button type="button" className={`filterPill${trackFilter === 'uip' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'uip'} onClick={() => setTrackFilter('uip')}>
-              Free Govt (UIP)
-            </button>
-            <button type="button" className={`filterPill${trackFilter === 'iap' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'iap'} onClick={() => setTrackFilter('iap')}>
-              Optional / Private (IAP)
-            </button>
+            <button type="button" className={`filterPill${trackFilter === 'all' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'all'} onClick={() => setTrackFilter('all')}>All</button>
+            <button type="button" className={`filterPill${trackFilter === 'uip' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'uip'} onClick={() => setTrackFilter('uip')}>Free Govt (UIP)</button>
+            <button type="button" className={`filterPill${trackFilter === 'iap' ? ' isActive' : ''}`} aria-pressed={trackFilter === 'iap'} onClick={() => setTrackFilter('iap')}>Optional / Private (IAP)</button>
           </div>
-          <div className="vaxActions">
-            <span className="vaxProgress"><strong>{completedCount}</strong> / {allVaccines.length} ticked</span>
-            <button type="button" className="btn secondary compactBtn" onClick={() => window.print()}>
-              Print PDF
-            </button>
+
+          <div className="langToggle" role="group" aria-label="Tracker view">
+            <button type="button" className={view === 'schedule' ? 'isActive' : ''} aria-pressed={view === 'schedule'} onClick={() => setView('schedule')}>Schedule</button>
+            <button type="button" className={view === 'history' ? 'isActive' : ''} aria-pressed={view === 'history'} onClick={() => setView('history')}>History ({completedList.length})</button>
+          </div>
+        </div>
+
+        <div className="vaxDownloadBar">
+          <span className="vaxProgress"><strong>{completedList.length}</strong> / {allVaccines.length} completed</span>
+          <div className="vaxDownloadBtns">
+            <button type="button" className="btn secondary compactBtn" onClick={downloadCsvRecord}>Download CSV record</button>
+            <button type="button" className="btn compactBtn" onClick={() => window.print()}>Save PDF record</button>
           </div>
         </div>
       </div>
 
-      <div className="vaxLegend">
-        <span><i className="vaxDot isUip" /> <strong>UIP</strong> — Free at government hospitals / AWCs (also recommended by IAP)</span>
-        <span><i className="vaxDot isIap" /> <strong>IAP</strong> — Additional private/pediatrician recommended vaccines</span>
-      </div>
-
-      <div className="vaxTimeline">
-        {SCHEDULE.map((group) => {
-          const items = group.vaccines.filter((v) => trackFilter === 'all' || v.track === trackFilter);
-          if (!items.length) return null;
-          const expectedDate = dob ? addDays(dob, group.offsetDays) : '';
-          return (
-            <section key={group.stage} className="vaxStageCard">
-              <header className="vaxStageHeader">
-                <div>
-                  <h2>{group.stage}</h2>
-                  <p>{group.ageNote}</p>
+      {upcomingStages.length > 0 && view === 'schedule' && (
+        <section className="vaxRemindersCard" aria-label="Upcoming vaccine reminders">
+          <h2>Upcoming reminders {babyName.trim() ? `for ${babyName.trim()}` : ''}</h2>
+          <div className="vaxReminderGrid">
+            {upcomingStages.map((g) => {
+              const statusText = g.daysAway < 0
+                ? `${Math.abs(g.daysAway)}d past due — check with pediatrician`
+                : g.daysAway === 0
+                  ? 'Due today!'
+                  : `Due in ${g.daysAway} day${g.daysAway === 1 ? '' : 's'}`;
+              return (
+                <div key={g.stage} className={`vaxReminderItem${g.daysAway < 0 ? ' isOverdue' : ''}`}>
+                  <div>
+                    <span className="vaxReminderStatus">{statusText}</span>
+                    <strong>{g.stage} · {fmtDate(g.dueDate)}</strong>
+                    <p>{g.pending.map((v) => v.name).join(' · ')}</p>
+                  </div>
+                  <button type="button" className="btn secondary compactBtn" onClick={() => downloadCalendarReminder(g)}>
+                    + Add to Calendar
+                  </button>
                 </div>
-                {expectedDate && <span className="vaxDatePill">Due around {expectedDate}</span>}
-              </header>
-              <div className="vaxList">
-                {items.map((v) => {
-                  const checked = Boolean(doneMap[v.id]);
-                  return (
-                    <label key={v.id} className={`vaxItem${checked ? ' isDone' : ''}`}>
-                      <input type="checkbox" checked={checked} onChange={() => toggleDone(v.id)} />
-                      <div className="vaxItemBody">
-                        <div className="vaxItemTop">
-                          <strong>{v.name}</strong>
-                          <div className="vaxBadges">
-                            <span className={`vaxTag ${v.track === 'uip' ? 'isUip' : 'isIap'}`}>
-                              {v.track === 'uip' ? 'UIP · Free' : 'IAP · Private'}
-                            </span>
-                            <span className="vaxRoute">{v.route}</span>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {view === 'history' ? (
+        <section className="vaxStageCard" aria-label="Vaccination history">
+          <header className="vaxStageHeader">
+            <div>
+              <h2>Vaccination history{babyName.trim() ? ` — ${babyName.trim()}` : ''}</h2>
+              <p>All completed doses with optional date given, clinic name, or batch notes (saved privately on device).</p>
+            </div>
+          </header>
+          {completedList.length === 0 ? (
+            <p className="familyEmptyHint">No vaccines marked completed yet. Switch to <strong>Schedule</strong> and tick completed doses to build your record.</p>
+          ) : (
+            <div className="vaxList">
+              {completedList.map((v) => {
+                const rec = records[v.id] || {};
+                return (
+                  <div key={v.id} className="vaxHistoryRow">
+                    <div>
+                      <strong>{v.name}</strong>
+                      <span className="vaxHistoryMeta">{v.stage} · {v.track === 'uip' ? 'UIP · Free' : 'IAP · Private'} · {v.route}</span>
+                    </div>
+                    <div className="vaxHistoryInputs">
+                      <label>
+                        <span>Date given</span>
+                        <input type="date" value={rec.dateGiven || ''} onChange={(e) => updateRecordField(v.id, 'dateGiven', e.target.value)} />
+                      </label>
+                      <label>
+                        <span>Clinic / Doctor / Batch note</span>
+                        <input type="text" maxLength={60} placeholder="Optional note" value={rec.note || ''} onChange={(e) => updateRecordField(v.id, 'note', e.target.value)} />
+                      </label>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      ) : (
+        <>
+          <div className="vaxLegend">
+            <span><i className="vaxDot isUip" /> <strong>UIP</strong> — Free at government hospitals / AWCs (also recommended by IAP)</span>
+            <span><i className="vaxDot isIap" /> <strong>IAP</strong> — Additional private/pediatrician recommended vaccines</span>
+          </div>
+
+          <div className="vaxTimeline">
+            {SCHEDULE.map((group) => {
+              const items = group.vaccines.filter((v) => trackFilter === 'all' || v.track === trackFilter);
+              if (!items.length) return null;
+              const expectedDate = fmtDate(computeDueDate(dob, group.offsetDays));
+              return (
+                <section key={group.stage} className="vaxStageCard">
+                  <header className="vaxStageHeader">
+                    <div>
+                      <h2>{group.stage}</h2>
+                      <p>{group.ageNote}</p>
+                    </div>
+                    {expectedDate && <span className="vaxDatePill">Due around {expectedDate}</span>}
+                  </header>
+                  <div className="vaxList">
+                    {items.map((v) => {
+                      const rec = records[v.id] || {};
+                      const checked = Boolean(rec.done);
+                      return (
+                        <div key={v.id} className={`vaxItem${checked ? ' isDone' : ''}`}>
+                          <input type="checkbox" id={`vax-${v.id}`} checked={checked} onChange={() => toggleDone(v.id)} />
+                          <div className="vaxItemBody">
+                            <label htmlFor={`vax-${v.id}`} className="vaxItemTop">
+                              <strong>{v.name}</strong>
+                              <div className="vaxBadges">
+                                <span className={`vaxTag ${v.track === 'uip' ? 'isUip' : 'isIap'}`}>
+                                  {v.track === 'uip' ? 'UIP · Free' : 'IAP · Private'}
+                                </span>
+                                <span className="vaxRoute">{v.route}</span>
+                              </div>
+                            </label>
+                            <p>{v.why}</p>
+                            {checked && (
+                              <div className="vaxInlineMeta">
+                                <input type="date" aria-label={`Date given for ${v.name}`} value={rec.dateGiven || ''} onChange={(e) => updateRecordField(v.id, 'dateGiven', e.target.value)} />
+                                <input type="text" maxLength={60} aria-label={`Clinic or batch note for ${v.name}`} placeholder="Clinic / doctor / batch note (optional)" value={rec.note || ''} onChange={(e) => updateRecordField(v.id, 'note', e.target.value)} />
+                              </div>
+                            )}
                           </div>
                         </div>
-                        <p>{v.why}</p>
-                      </div>
-                    </label>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       <section id="official-sources" className="vaxSources" aria-labelledby="vax-sources-title">
         <h2 id="vax-sources-title">Official sources — Cross-verify directly</h2>
@@ -284,7 +472,7 @@ export function VaccineGuide() {
         </p>
       </section>
 
-      <p className="note">Your baby’s date of birth and checkmarks are saved privately in your browser (never uploaded). Many parents in India combine free UIP vaccines with IAP-recommended vaccines like Typhoid (TCV), Hepatitis A, Chickenpox, and yearly Flu shots.</p>
+      <p className="note">All names, birth dates, checkmarks, and clinic notes stay 100% private in your browser and are never uploaded.</p>
     </div>
   );
 }

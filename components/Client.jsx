@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {AnimatePresence, LazyMotion, m, useInView, useReducedMotion} from 'framer-motion';
 import {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
 import {photos} from '../data/photos';
+import {ALL_TOOLS_COUNT, TOOL_CATEGORIES} from '../data/tools';
 import {getStories} from './storyData';
 import {StoryArt} from './StoryArt';
 
@@ -82,39 +83,122 @@ function getMobileDestination() {
     pathname.startsWith('/collage') ||
     pathname.startsWith('/studio') ||
     pathname.startsWith('/rattle') ||
+    pathname.startsWith('/piano') ||
     pathname.startsWith('/game') ||
     pathname.startsWith('/flashcards') ||
-    pathname.startsWith('/vaccines')
+    pathname.startsWith('/vaccines') ||
+    pathname.startsWith('/activities') ||
+    pathname.startsWith('/worksheets') ||
+    pathname.startsWith('/quiz') ||
+    pathname.startsWith('/invites') ||
+    pathname.startsWith('/rewards') ||
+    pathname.startsWith('/coloring') ||
+    pathname.startsWith('/names')
   ) return 'tools';
   if (pathname !== '/') return null;
   if (hash === '#storybook') return 'storybook';
   return 'home';
 }
 
-function MobileTabBar() {
+function ChevronIcon() {
+  return (
+    <svg className="icon chevronIcon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 7.5 10 12.5l5-5" />
+    </svg>
+  );
+}
+
+function MobileTabBar({onOpenTools, toolsOpen}) {
   const active = useSyncExternalStore(subscribeToLocation, getMobileDestination, () => null);
   return (
     <nav className="mobileTabBar" aria-label="Mobile navigation">
-      {mobileDestinations.map(({id, label, href, icon}) => (
-        <a
-          key={id}
-          href={href}
-          aria-label={id === 'instagram' ? 'Instagram DM' : undefined}
-          aria-current={active === id ? (id === 'bingo' || id === 'storybook' ? 'location' : 'page') : undefined}
-        >
-          <span className="mobileTabIcon">
-            <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
-              <path d={icon} />
-            </svg>
-          </span>
-          <span>{label}</span>
-        </a>
-      ))}
+      {mobileDestinations.map(({id, label, href, icon}) => {
+        if (id === 'tools') {
+          const isCurrent = toolsOpen || active === 'tools';
+          return (
+            <button
+              key={id}
+              type="button"
+              className="mobileTabBtn"
+              aria-expanded={toolsOpen}
+              aria-controls="mobile-tools-sheet"
+              aria-current={isCurrent ? 'page' : undefined}
+              onClick={onOpenTools}
+            >
+              <span className="mobileTabIcon">
+                <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </span>
+              <span>{label}</span>
+            </button>
+          );
+        }
+        return (
+          <a
+            key={id}
+            href={href}
+            aria-current={active === id && !toolsOpen ? (id === 'storybook' ? 'location' : 'page') : undefined}
+          >
+            <span className="mobileTabIcon">
+              <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d={icon} />
+              </svg>
+            </span>
+            <span>{label}</span>
+          </a>
+        );
+      })}
     </nav>
   );
 }
 
 export function Nav() {
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const megaRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setMobileSheetOpen(false);
+      }
+    }
+    function onClickOutside(e) {
+      if (megaRef.current && !megaRef.current.contains(e.target)) {
+        setMegaOpen(false);
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClickOutside);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileSheetOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileSheetOpen]);
+
+  function openMega() {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    setMegaOpen(true);
+  }
+
+  function scheduleCloseMega() {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => setMegaOpen(false), 160);
+  }
+
   return (
     <>
       <header className="nav" id="site-top">
@@ -124,7 +208,60 @@ export function Nav() {
           </a>
           <nav className="desktopNav" aria-label="Primary navigation">
             <a href="/model/">Portfolio</a>
-            <a href="/tools/">Parent tools</a>
+
+            <div
+              className="megaWrap"
+              ref={megaRef}
+              onMouseEnter={openMega}
+              onMouseLeave={scheduleCloseMega}
+            >
+              <button
+                type="button"
+                className={`megaTrigger${megaOpen ? ' isOpen' : ''}`}
+                aria-expanded={megaOpen}
+                aria-controls="desktop-mega-menu"
+                onClick={() => setMegaOpen((v) => !v)}
+              >
+                Parent tools <ChevronIcon />
+              </button>
+
+              {megaOpen && (
+                <div
+                  id="desktop-mega-menu"
+                  className="megaPanel"
+                  role="region"
+                  aria-label="All free parent and kids tools"
+                >
+                  <div className="megaGrid">
+                    {TOOL_CATEGORIES.map((cat) => (
+                      <div key={cat.id} className="megaCol">
+                        <p className="megaColTitle">{cat.shortTitle}</p>
+                        <ul>
+                          {cat.items.map((tool) => (
+                            <li key={tool.href}>
+                              <a href={tool.href} onClick={() => setMegaOpen(false)}>
+                                <span className="megaItemIcon" style={{background: tool.tileBg}} aria-hidden="true">
+                                  {tool.emoji}
+                                </span>
+                                <span className="megaItemText">
+                                  <strong>{tool.short}</strong>
+                                  <small>{tool.blurb}</small>
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="megaFooter">
+                    <span>{ALL_TOOLS_COUNT} free tools · Private on device · Works offline</span>
+                    <a href="/tools/" onClick={() => setMegaOpen(false)}>Explore full Tools Hub →</a>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <a href="/vaccines/">Vaccines</a>
             <a href="/#storybook">Storybook</a>
             <a className="navAction" href="https://www.instagram.com/hansvidiaries/">
@@ -133,7 +270,75 @@ export function Nav() {
           </nav>
         </div>
       </header>
-      <MobileTabBar />
+
+      <MobileTabBar
+        toolsOpen={mobileSheetOpen}
+        onOpenTools={() => setMobileSheetOpen((v) => !v)}
+      />
+
+      {mobileSheetOpen && (
+        <div
+          className="appSheetBackdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileSheetOpen(false);
+          }}
+        >
+          <aside
+            id="mobile-tools-sheet"
+            className="appSheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="app-sheet-title"
+          >
+            <div className="appSheetHandle" aria-hidden="true" />
+            <header className="appSheetHeader">
+              <div>
+                <p className="eyebrow">{ALL_TOOLS_COUNT} free tools · Offline ready</p>
+                <h2 id="app-sheet-title">Parent &amp; Kids Apps</h2>
+              </div>
+              <button
+                type="button"
+                className="familySetupClose"
+                onClick={() => setMobileSheetOpen(false)}
+                aria-label="Close tools menu"
+              >
+                ×
+              </button>
+            </header>
+
+            <div className="appSheetBody">
+              {TOOL_CATEGORIES.map((cat) => (
+                <section key={cat.id} className="appSheetGroup">
+                  <h3>{cat.title}</h3>
+                  <div className="appIconGrid">
+                    {cat.items.map((tool) => (
+                      <a
+                        key={tool.href}
+                        href={tool.href}
+                        className="appTile"
+                        onClick={() => setMobileSheetOpen(false)}
+                      >
+                        <span className="appTileIcon" style={{background: tool.tileBg}} aria-hidden="true">
+                          {tool.emoji}
+                        </span>
+                        <span className="appTileLabel">{tool.short}</span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              <a
+                href="/tools/"
+                className="btn appSheetAllBtn"
+                onClick={() => setMobileSheetOpen(false)}
+              >
+                View all {ALL_TOOLS_COUNT} tools hub →
+              </a>
+            </div>
+          </aside>
+        </div>
+      )}
     </>
   );
 }

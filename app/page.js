@@ -115,7 +115,7 @@ export default function Home() {
             </a>
           </div>
           <div className="sectionAction">
-            <a className="btn" href="/tools/">Explore all 8 free parent tools <span aria-hidden="true">→</span></a>
+            <a className="btn" href="/tools/">Explore all 17 free parent &amp; kids tools <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
