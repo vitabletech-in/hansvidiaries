@@ -9,7 +9,7 @@
   "private": true,
   "scripts": {
     "build": "next build && node scripts/stamp-sw.mjs",
-    "dev": "next dev",
+    "dev": "rm -rf .next && next dev",
     "start": "next start"
   },
   "version": "1.0.0"
