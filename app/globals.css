@@ -3027,6 +3027,175 @@ body > footer {
   color: var(--ink);
 }
 
+.familySetupPanel {
+  padding: 24px 26px;
+  border: 1.5px solid #f2cfe0;
+  border-radius: 28px;
+  display: grid;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+}
+
+.familySetupHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.familySetupHeader .eyebrow {
+  margin-bottom: 4px;
+}
+
+.familySetupHeader h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.2;
+}
+
+.familySetupClose {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.familySteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: famstep;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.familySteps li {
+  counter-increment: famstep;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.familySteps li::before {
+  content: "Step " counter(famstep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.familySteps li strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.familyUploadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.familyAddBtn {
+  cursor: pointer;
+}
+
+.familyAddBtn.isDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.familyNotice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff4f8;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.familyThumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.familyThumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 6px 18px rgba(77, 23, 64, 0.14);
+}
+
+.familyThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.familyThumbRemove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(36, 22, 49, 0.78);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.familyEmptyHint {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  text-align: center;
+  background: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .familySteps {
+    grid-template-columns: 1fr;
+  }
+
+  .familyThumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .familySetupPanel {
+    padding: 18px 16px;
+  }
+}
+
 .memoryGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
