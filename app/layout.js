@@ -75,13 +75,13 @@ export default function RootLayout({children}) {
             </div>
             <nav aria-label="Footer navigation">
               <a href="/model/">Model portfolio</a>
-              <a href="/milestones/">Milestone cards</a>
-              <a href="/sleep/">Sleep sounds</a>
-              <a href="/#storybook">Storybook</a>
+              <a href="/tools/">All parent tools</a>
+              <a href="/vaccines/">Vaccine guide</a>
+              <a href="/flashcards/">Flashcards</a>
+              <a href="/collage/">Collage maker</a>
+              <a href="/studio/">Photo studio</a>
               <a href="/privacy/">Privacy policy</a>
               <a href="/terms/">Terms &amp; copyright</a>
-              <a href="https://www.instagram.com/hansvidiaries/">Instagram</a>
-              <a href="https://www.youtube.com/@hansvidiaries">YouTube</a>
             </nav>
             <div className="footerMeta">
               <p>Brand enquiries via Instagram DM</p>

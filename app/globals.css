@@ -2786,6 +2786,687 @@ body > footer {
   }
 }
 
+/* Extended parent tool tones & hub grid */
+.parentToolCard.tone-peach {
+  background: linear-gradient(145deg, #fffaf5, #ffe8d6);
+}
+
+.parentToolCard.tone-cream {
+  background: linear-gradient(145deg, #fffdf7, #f5e9dc);
+}
+
+.parentToolCard.tone-mint {
+  background: linear-gradient(145deg, #f5fff9, #dcfce7);
+}
+
+.parentToolCard.tone-lavender {
+  background: linear-gradient(145deg, #faf7ff, #ede5ff);
+}
+
+.parentToolsHubGrid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.parentToolsHubGrid .parentToolCard {
+  padding: 24px;
+  border-radius: 26px;
+}
+
+.parentToolsHubGrid .parentToolCard h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.milestoneCanvas.isStrip {
+  width: min(100%, 240px);
+}
+
+.milestoneCanvas.isPortraitCollage {
+  width: min(100%, 400px);
+}
+
+.sliderStack {
+  display: grid;
+  gap: 14px;
+}
+
+.compareBadge {
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* Baby Xylophone & Rattle */
+.rattleWrap {
+  max-width: 920px;
+  margin: 36px auto 0;
+  display: grid;
+  gap: 24px;
+}
+
+.rattleTopGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.rattleToyCard {
+  padding: 28px 22px;
+  border: 2px solid #fff;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+  background: linear-gradient(145deg, #fff9ec, #fce7f3);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
+}
+
+.rattleToyCard.isShaking {
+  animation: rattleWiggle 0.36s ease-in-out;
+}
+
+@keyframes rattleWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg) scale(1.04); }
+  45% { transform: rotate(10deg) scale(1.04); }
+  70% { transform: rotate(-6deg); }
+}
+
+.rattleIcon {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.rattleToyCard strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rattleToyCard span:not(.rattleIcon) {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.rattleStageCard {
+  padding: 24px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.rattleBurst {
+  font-size: 38px;
+  text-align: center;
+  line-height: 1;
+}
+
+.rattleMetaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rattleVolume {
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.xyloBoard {
+  padding: 20px;
+  border: 2px solid #fff;
+  border-radius: 32px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-height: 230px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow);
+}
+
+.xyloKey {
+  height: var(--key-height, 100%);
+  min-height: 120px;
+  padding: 14px 6px;
+  border: 2px solid var(--key-color);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--key-bg);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 18px rgba(36, 22, 49, 0.1);
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+.xyloKey.isHit,
+.xyloKey:active {
+  transform: translateY(4px) scale(0.96);
+  box-shadow: 0 2px 6px rgba(36, 22, 49, 0.14);
+}
+
+.xyloDot {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.xyloKey strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Memory Flip Game */
+.gameWrap {
+  max-width: 820px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 22px;
+}
+
+.gameControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.filePill {
+  cursor: pointer;
+}
+
+.gameRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.gameStat {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.gameStat strong {
+  color: var(--accent);
+}
+
+.gameWin {
+  padding: 16px 20px;
+  border: 1.5px solid #f2b7d1;
+  border-radius: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff2f8;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.memoryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.memoryCard {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+  touch-action: manipulation;
+}
+
+.memoryFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  transition: transform 320ms var(--ease);
+  box-shadow: 0 10px 26px rgba(77, 23, 64, 0.12);
+}
+
+.memoryBack {
+  border: 2px solid #fff;
+  background: linear-gradient(145deg, #fce7f3, #e9e7ff);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.memoryFront {
+  border: 3px solid #fff;
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+
+.memoryCard.isOpen .memoryBack {
+  transform: rotateY(180deg);
+}
+
+.memoryCard.isOpen .memoryFront {
+  transform: rotateY(0deg);
+}
+
+.memoryCard.isDone .memoryFront {
+  border-color: var(--accent);
+  opacity: 0.92;
+}
+
+.memoryEmoji {
+  font-size: clamp(38px, 6vw, 56px);
+  line-height: 1;
+}
+
+.memoryFront img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Printable Baby Flashcards */
+.flashWrap {
+  max-width: 960px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 24px;
+}
+
+.flashToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.flashMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.flashGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.flashCard {
+  aspect-ratio: 4 / 5;
+  padding: 26px 20px;
+  border: 3px dashed rgba(36, 22, 49, 0.16);
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 180ms var(--ease);
+}
+
+.flashCard:hover {
+  transform: translateY(-4px);
+}
+
+.flashEmoji {
+  font-size: clamp(64px, 9vw, 96px);
+  line-height: 1;
+}
+
+.flashBig {
+  font-family: var(--serif);
+  font-size: clamp(72px, 10vw, 112px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--card-accent, var(--accent));
+}
+
+.flashSwatch {
+  width: 96px;
+  height: 96px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(36, 22, 49, 0.16);
+}
+
+.flashCard strong {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.1;
+}
+
+.flashHindi {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--card-accent, var(--accent));
+  font-size: 14px;
+  font-weight: 750;
+}
+
+/* India Vaccination Guide & Tracker */
+.vaxWrap {
+  max-width: 960px;
+  margin: 34px auto 0;
+  display: grid;
+  gap: 20px;
+}
+
+.vaxDisclaimer {
+  padding: 16px 20px;
+  border: 1.5px solid #f5d0a9;
+  border-left: 5px solid #d97706;
+  border-radius: 18px;
+  background: #fffbeb;
+  color: #451a03;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.vaxControls {
+  padding: 20px 22px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.vaxDobLabel {
+  flex: 1 1 240px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vaxDobLabel small {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.vaxDobLabel input[type='date'] {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.vaxFilterRight {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.vaxActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vaxProgress {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.vaxProgress strong {
+  color: var(--accent);
+}
+
+.vaxLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.vaxLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vaxDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.vaxDot.isUip { background: #15803d; }
+.vaxDot.isIap { background: #7c3aed; }
+
+.vaxTimeline {
+  display: grid;
+  gap: 16px;
+}
+
+.vaxStageCard {
+  padding: 22px 24px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(77, 23, 64, 0.08);
+}
+
+.vaxStageHeader {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vaxStageHeader h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.8vw, 26px);
+}
+
+.vaxStageHeader p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.vaxDatePill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fdf2f8;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.vaxList {
+  display: grid;
+  gap: 10px;
+}
+
+.vaxItem {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  cursor: pointer;
+  transition: background 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.vaxItem.isDone {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.vaxItem input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #15803d;
+  cursor: pointer;
+}
+
+.vaxItemTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vaxItemTop strong {
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.vaxItem.isDone .vaxItemTop strong {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.vaxBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vaxTag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vaxTag.isUip {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.vaxTag.isIap {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.vaxRoute {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vaxItemBody p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .parentToolsHubGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .rattleTopGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .xyloBoard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .xyloKey {
+    height: 110px;
+    min-height: 100px;
+  }
+
+  .flashGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .vaxFilterRight {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .parentToolsHubGrid,
+  .memoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .parentToolsHubGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .flashCard {
+    padding: 18px 12px;
+  }
+
+  .vaxStageCard {
+    padding: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2816,10 +3497,65 @@ body > footer {
   }
 
   body > :not(main),
-  main:not(.modelPage) > :not(#storybook),
+  main:not(.modelPage):not(:has(.flashPrintRoot)):not(:has(.vaxPrintRoot)) > :not(#storybook),
   #storybook .sectionInner > :not(.storyBox),
   .storyBox > :not(.printBook) {
     display: none !important;
+  }
+
+  .flashPrintRoot {
+    padding: 0;
+    border: 0;
+    background: white;
+  }
+
+  .flashPrintRoot .sectionInner {
+    width: 100%;
+    max-width: none;
+  }
+
+  .flashHidePrint,
+  .flashToolbar,
+  .flashWrap .note,
+  .vaxControls,
+  .vaxWrap .note {
+    display: none !important;
+  }
+
+  .flashGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .flashCard {
+    box-shadow: none;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .vaxPrintRoot {
+    padding: 0;
+    border: 0;
+    background: white;
+  }
+
+  .vaxPrintRoot .sectionInner {
+    width: 100%;
+    max-width: none;
+  }
+
+  .vaxStageCard {
+    box-shadow: none;
+    border: 1px solid #d9cbd9;
+    break-inside: avoid;
+    margin-bottom: 10px;
+  }
+
+  .vaxTag,
+  .vaxDatePill {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   #storybook {

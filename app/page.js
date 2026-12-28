@@ -92,13 +92,30 @@ export default function Home() {
               <p>Apne baby ki photo, month (1–12M ya First Smile/Steps) aur date daal kar WhatsApp &amp; Instagram ready card download karo.</p>
               <span className="textLink">Make a card <span aria-hidden="true">→</span></span>
             </a>
-            <a className="parentToolCard tone-twilight" href="/sleep/">
-              <span className="parentToolBadge">Auto-fade Timer</span>
-              <span className="parentToolEmoji" aria-hidden="true">🌙</span>
-              <h3>Baby Sleep Soundboard</h3>
-              <p>Soft white noise, halki baarish, ocean waves aur rhythmic shush—15, 30 ya 60 min sleep timer ke saath.</p>
-              <span className="textLink">Open soundboard <span aria-hidden="true">→</span></span>
+            <a className="parentToolCard tone-peach" href="/collage/">
+              <span className="parentToolBadge">Photo Booth</span>
+              <span className="parentToolEmoji" aria-hidden="true">🖼️</span>
+              <h3>Polaroid Collage Maker</h3>
+              <p>2–4 baby photos ko cute vintage photo-booth strip ya Polaroid grid mein badlo — caption aur date ke saath.</p>
+              <span className="textLink">Make a collage <span aria-hidden="true">→</span></span>
             </a>
+            <a className="parentToolCard tone-cream" href="/studio/">
+              <span className="parentToolBadge">1-Tap Light</span>
+              <span className="parentToolEmoji" aria-hidden="true">✨</span>
+              <h3>Soft Baby Photo Studio</h3>
+              <p>Ghar ki dim baby photos ko 1-tap Warm Studio, Soft Cream ya Golden Hour presets se brighten karo — private on device.</p>
+              <span className="textLink">Enhance a photo <span aria-hidden="true">→</span></span>
+            </a>
+            <a className="parentToolCard tone-mint" href="/vaccines/">
+              <span className="parentToolBadge">India UIP &amp; IAP</span>
+              <span className="parentToolEmoji" aria-hidden="true">💉</span>
+              <h3>Baby Vaccination Guide (India)</h3>
+              <p>Birth se 6 Years tak kaunsi vaccine, kab aur kyun — free govt (UIP) aur IAP schedules, DOB due-date tracker ke saath.</p>
+              <span className="textLink">Open vaccine guide <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <div className="sectionAction">
+            <a className="btn" href="/tools/">Explore all 8 free parent tools <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

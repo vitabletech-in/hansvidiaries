@@ -3,8 +3,10 @@ const CACHE_VERSION = 'hansvi-pwa-dev';
 const APP_SHELL = [
   '/',
   '/model/',
+  '/tools/',
   '/milestones/',
   '/sleep/',
+  '/vaccines/',
   '/manifest.webmanifest',
   '/favicon.ico',
   '/apple-touch-icon.png',

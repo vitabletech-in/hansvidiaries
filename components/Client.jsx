@@ -58,7 +58,7 @@ function ExternalIcon() {
 const mobileDestinations = [
   {id: 'home', label: 'Home', href: '/#site-top', icon: 'M2.5 9.5 10 3l7.5 6.5M4.5 8v9h4v-5h3v5h4V8'},
   {id: 'portfolio', label: 'Portfolio', href: '/model/', icon: 'M5 3.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM3 13l4-4 3 3 2-2 5 5M12.5 7h.01'},
-  {id: 'milestones', label: 'Cards', href: '/milestones/', icon: 'M10 3.2l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L10 3.2Z'},
+  {id: 'tools', label: 'Tools', href: '/tools/', icon: 'M3.5 3.5h5.5v5.5H3.5zm7.5 0h5.5v5.5H11zm-7.5 7.5h5.5v5.5H3.5zm7.5 0h5.5v5.5H11z'},
   {id: 'sleep', label: 'Sleep', href: '/sleep/', icon: 'M13.8 3.2a6.8 6.8 0 1 0 3 10.6 5.6 5.6 0 1 1-3-10.6Z'},
   {id: 'storybook', label: 'Story', href: '/#storybook', icon: 'M10 5.5C8 4 5 4 3 4.5v11c2-.5 5-.5 7 1 2-1.5 5-1.5 7-1v-11c-2-.5-5-.5-7 1Zm0 0v11'},
 ];
@@ -75,8 +75,17 @@ function subscribeToLocation(onChange) {
 function getMobileDestination() {
   const {pathname, hash} = window.location;
   if (pathname.startsWith('/model')) return 'portfolio';
-  if (pathname.startsWith('/milestones')) return 'milestones';
   if (pathname.startsWith('/sleep')) return 'sleep';
+  if (
+    pathname.startsWith('/tools') ||
+    pathname.startsWith('/milestones') ||
+    pathname.startsWith('/collage') ||
+    pathname.startsWith('/studio') ||
+    pathname.startsWith('/rattle') ||
+    pathname.startsWith('/game') ||
+    pathname.startsWith('/flashcards') ||
+    pathname.startsWith('/vaccines')
+  ) return 'tools';
   if (pathname !== '/') return null;
   if (hash === '#storybook') return 'storybook';
   return 'home';
@@ -114,9 +123,9 @@ export function Nav() {
             Hansvi <span>Diaries</span>
           </a>
           <nav className="desktopNav" aria-label="Primary navigation">
-            <a href="/model/">Model portfolio</a>
-            <a href="/milestones/">Milestones</a>
-            <a href="/sleep/">Sleep sounds</a>
+            <a href="/model/">Portfolio</a>
+            <a href="/tools/">Parent tools</a>
+            <a href="/vaccines/">Vaccines</a>
             <a href="/#storybook">Storybook</a>
             <a className="navAction" href="https://www.instagram.com/hansvidiaries/">
               Instagram DM <ExternalIcon />
